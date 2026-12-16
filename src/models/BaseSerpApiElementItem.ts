@@ -45,6 +45,7 @@ import { KnowledgeGraphExpandedElement, IKnowledgeGraphExpandedElement } from ".
 import { KnowledgeGraphShoppingElement, IKnowledgeGraphShoppingElement } from "./KnowledgeGraphShoppingElement";
 import { BaseSerpApiAiOverviewElementItem, IBaseSerpApiAiOverviewElementItem } from "./BaseSerpApiAiOverviewElementItem";
 import { AiModeAiOverviewReferenceInfo, IAiModeAiOverviewReferenceInfo } from "./AiModeAiOverviewReferenceInfo";
+import { OrganicSerpElementItem, IOrganicSerpElementItem } from "./BaseSerpApiElementItem";
 import { MentionCarouselElement, IMentionCarouselElement } from "./MentionCarouselElement";
 import { PodcastsElement, IPodcastsElement } from "./PodcastsElement";
 import { AmazonLabelElement, IAmazonLabelElement } from "./AmazonLabelElement";
@@ -57,9 +58,6 @@ export interface IBaseSerpApiElementItem   {
         
         /** type of element */
         type?: string | undefined
-        
-        /** *search results page number* indicates the number of the SERP page on which the element is located */
-        page?: number | undefined
         
         /** *the alignment of the element in SERP* can take the following values: `left`, `right` */
         position?: string | undefined
@@ -80,11 +78,6 @@ export class BaseSerpApiElementItem  implements IBaseSerpApiElementItem {
     /** type of element */
 
     type?: string | undefined;
-
-    
-    /** *search results page number* indicates the number of the SERP page on which the element is located */
-
-    page?: number | undefined;
 
     
     /** *the alignment of the element in SERP* can take the following values: `left`, `right` */
@@ -126,7 +119,6 @@ export class BaseSerpApiElementItem  implements IBaseSerpApiElementItem {
                     this[property] = data[property];
             }
             this.type = data["type"];
-            this.page = data["page"];
             this.position = data["position"];
             this.xpath = data["xpath"];
             this.rectangle = data["rectangle"] ? AiModeRectangleInfo.fromJS(data["rectangle"]) : <any>undefined;
@@ -454,6 +446,12 @@ export class BaseSerpApiElementItem  implements IBaseSerpApiElementItem {
             result.init(data);
             return result;
         }
+        if (data["type"] === "results_container") {
+
+            let result = new ResultsContainerSerpElementItem();
+            result.init(data);
+            return result;
+        }
         if (data["type"] === "dictionary") {
 
             let result = new DictionarySerpElementItem();
@@ -514,7 +512,6 @@ export class BaseSerpApiElementItem  implements IBaseSerpApiElementItem {
         
         
         data["type"] = this.type;
-        data["page"] = this.page;
         data["position"] = this.position;
         data["xpath"] = this.xpath;
         data["rectangle"] = this.rectangle ? AiModeRectangleInfo.fromJS(this.rectangle)?.toJSON() : <any>undefined;
@@ -530,6 +527,9 @@ export interface IPaidSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *domain in SERP* */
         domain?: string | undefined
@@ -555,7 +555,7 @@ export interface IPaidSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *indicates whether the element contains a `video`* **Note:** this check no longer appears in SERP */
         is_video?: boolean | undefined
         
-        /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
+        /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`, `is_store` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
         checks?: string[] | undefined
         
         /** *images of the element* if there are none, equals `null` */
@@ -594,6 +594,11 @@ export class PaidSerpElementItem  extends BaseSerpApiElementItem   implements IP
     /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *domain in SERP* */
@@ -636,7 +641,7 @@ export class PaidSerpElementItem  extends BaseSerpApiElementItem   implements IP
     is_video?: boolean | undefined;
 
     
-    /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
+    /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`, `is_store` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
 
     checks?: string[] | undefined;
 
@@ -692,6 +697,7 @@ export class PaidSerpElementItem  extends BaseSerpApiElementItem   implements IP
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.domain = data["domain"];
             this.title = data["title"];
             this.description = data["description"];
@@ -739,6 +745,7 @@ export class PaidSerpElementItem  extends BaseSerpApiElementItem   implements IP
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["domain"] = this.domain;
         data["title"] = this.title;
         data["description"] = this.description;
@@ -784,6 +791,9 @@ export interface IOrganicSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *domain in SERP* */
         domain?: string | undefined
         
@@ -823,7 +833,7 @@ export interface IOrganicSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *indicates whether the element is marked as Google web story* **Note:** this check no longer appears in SERP */
         is_web_story?: boolean | undefined
         
-        /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
+        /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`, `is_store` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
         checks?: string[] | undefined
         
         /** *includes additional information appended before the result description in SERP* */
@@ -862,7 +872,7 @@ export interface IOrganicSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *related result from the same domain* related result from the same domain appears as a part of the main result snippet; you can derive the `related_result` snippets as `'type': 'organic'` results by setting the `group_organic_results` parameter to `false` in the POST request */
         related_result?: RelatedResult[] | undefined
         
-        /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+        /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
         timestamp?: string | undefined
 
     [key: string]: any;
@@ -880,6 +890,11 @@ export class OrganicSerpElementItem  extends BaseSerpApiElementItem   implements
     /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *domain in SERP* */
@@ -947,7 +962,7 @@ export class OrganicSerpElementItem  extends BaseSerpApiElementItem   implements
     is_web_story?: boolean | undefined;
 
     
-    /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
+    /** *properties detected for the SERP element* lists the properties that are true for this element each value in the array represents a detected property  example: if `is_image` is present in the array, the element contains an image possible values in the array: `is_image`, `is_video`, `is_featured_snippet`, `amp_version`, `is_malicious`, `is_web_story`, `is_highly_cited`, `from_web`, `is_store` equals `null` if none of the properties are detected for the element learn more about the `checks` array in [this Help Center article](https://dataforseo.com/help-center/whats-a-checks-array-in-the-google-organic-serp-api) */
 
     checks?: string[] | undefined;
 
@@ -1010,7 +1025,7 @@ export class OrganicSerpElementItem  extends BaseSerpApiElementItem   implements
     related_result?: RelatedResult[] | undefined;
 
     
-    /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+    /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
 
     timestamp?: string | undefined;
 
@@ -1031,6 +1046,7 @@ export class OrganicSerpElementItem  extends BaseSerpApiElementItem   implements
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.domain = data["domain"];
             this.title = data["title"];
             this.description = data["description"];
@@ -1094,6 +1110,7 @@ export class OrganicSerpElementItem  extends BaseSerpApiElementItem   implements
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["domain"] = this.domain;
         data["title"] = this.title;
         data["description"] = this.description;
@@ -1158,6 +1175,9 @@ export interface IFeaturedSnippetSerpElementItem  extends IBaseSerpApiElementIte
         /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *domain of the ad element in SERP* */
         domain?: string | undefined
         
@@ -1176,7 +1196,7 @@ export interface IFeaturedSnippetSerpElementItem  extends IBaseSerpApiElementIte
         /** *title* */
         featured_title?: string | undefined
         
-        /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+        /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
         timestamp?: string | undefined
         
         /** *images of the element* if there are none, equals `null` */
@@ -1200,6 +1220,11 @@ export class FeaturedSnippetSerpElementItem  extends BaseSerpApiElementItem   im
     /** *absolute rank in SERP* absolute position among all the elements found in SERP**note** values are returned in the ascending order, with values corresponding to advanced SERP features omitted from the results; to get all items (including SERP features and rich snippets) with their positions, please refer to the [Google Organiс Advanced SERP](https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/?php) endpoint */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *domain of the ad element in SERP* */
@@ -1232,7 +1257,7 @@ export class FeaturedSnippetSerpElementItem  extends BaseSerpApiElementItem   im
     featured_title?: string | undefined;
 
     
-    /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+    /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
 
     timestamp?: string | undefined;
 
@@ -1263,6 +1288,7 @@ export class FeaturedSnippetSerpElementItem  extends BaseSerpApiElementItem   im
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.domain = data["domain"];
             this.title = data["title"];
             this.description = data["description"];
@@ -1298,6 +1324,7 @@ export class FeaturedSnippetSerpElementItem  extends BaseSerpApiElementItem   im
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["domain"] = this.domain;
         data["title"] = this.title;
         data["description"] = this.description;
@@ -1327,6 +1354,9 @@ export interface IKnowledgeGraphSerpElementItem  extends IBaseSerpApiElementItem
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the result in SERP* */
         title?: string | undefined
@@ -1370,6 +1400,11 @@ export class KnowledgeGraphSerpElementItem  extends BaseSerpApiElementItem   imp
     /** *absolute rank in SERP* absolute position among all the elements in SERP */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the result in SERP* */
@@ -1433,6 +1468,7 @@ export class KnowledgeGraphSerpElementItem  extends BaseSerpApiElementItem   imp
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.subtitle = data["subtitle"];
             this.description = data["description"];
@@ -1468,6 +1504,7 @@ export class KnowledgeGraphSerpElementItem  extends BaseSerpApiElementItem   imp
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["subtitle"] = this.subtitle;
         data["description"] = this.description;
@@ -1498,6 +1535,9 @@ export interface ITopStoriesSerpElementItem  extends IBaseSerpApiElementItem    
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -1519,6 +1559,11 @@ export class TopStoriesSerpElementItem  extends BaseSerpApiElementItem   impleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -1547,6 +1592,7 @@ export class TopStoriesSerpElementItem  extends BaseSerpApiElementItem   impleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -1575,6 +1621,7 @@ export class TopStoriesSerpElementItem  extends BaseSerpApiElementItem   impleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -1598,6 +1645,9 @@ export interface IPeopleAlsoAskSerpElementItem  extends IBaseSerpApiElementItem 
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: PeopleAlsoAskElement[] | undefined
 
@@ -1616,6 +1666,11 @@ export class PeopleAlsoAskSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -1639,6 +1694,7 @@ export class PeopleAlsoAskSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -1666,6 +1722,7 @@ export class PeopleAlsoAskSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -1688,6 +1745,9 @@ export interface IPeopleAlsoSearchSerpElementItem  extends IBaseSerpApiElementIt
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -1709,6 +1769,11 @@ export class PeopleAlsoSearchSerpElementItem  extends BaseSerpApiElementItem   i
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -1737,6 +1802,7 @@ export class PeopleAlsoSearchSerpElementItem  extends BaseSerpApiElementItem   i
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.items = data["items"];
         }
@@ -1760,6 +1826,7 @@ export class PeopleAlsoSearchSerpElementItem  extends BaseSerpApiElementItem   i
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = this.items;
         return data;
@@ -1774,6 +1841,9 @@ export interface IImagesSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -1802,6 +1872,11 @@ export class ImagesSerpElementItem  extends BaseSerpApiElementItem   implements 
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -1839,6 +1914,7 @@ export class ImagesSerpElementItem  extends BaseSerpApiElementItem   implements 
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -1874,6 +1950,7 @@ export class ImagesSerpElementItem  extends BaseSerpApiElementItem   implements 
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -1907,6 +1984,9 @@ export interface ITwitterSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -1931,6 +2011,11 @@ export class TwitterSerpElementItem  extends BaseSerpApiElementItem   implements
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -1964,6 +2049,7 @@ export class TwitterSerpElementItem  extends BaseSerpApiElementItem   implements
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -1993,6 +2079,7 @@ export class TwitterSerpElementItem  extends BaseSerpApiElementItem   implements
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -2016,6 +2103,9 @@ export interface IGoogleReviewsSerpElementItem  extends IBaseSerpApiElementItem 
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *the number of reviews* */
         reviews_count?: number | undefined
@@ -2047,6 +2137,11 @@ export class GoogleReviewsSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *the number of reviews* */
@@ -2090,6 +2185,7 @@ export class GoogleReviewsSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.reviews_count = data["reviews_count"];
             this.rating = data["rating"] ? RatingInfo.fromJS(data["rating"]) : <any>undefined;
             this.place_id = data["place_id"];
@@ -2116,6 +2212,7 @@ export class GoogleReviewsSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["reviews_count"] = this.reviews_count;
         data["rating"] = this.rating ? RatingInfo.fromJS(this.rating)?.toJSON() : <any>undefined;
         data["place_id"] = this.place_id;
@@ -2133,6 +2230,9 @@ export interface IJobsSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -2158,6 +2258,11 @@ export class JobsSerpElementItem  extends BaseSerpApiElementItem   implements IJ
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -2191,6 +2296,7 @@ export class JobsSerpElementItem  extends BaseSerpApiElementItem   implements IJ
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -2220,6 +2326,7 @@ export class JobsSerpElementItem  extends BaseSerpApiElementItem   implements IJ
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -2244,6 +2351,9 @@ export interface IMapSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -2265,6 +2375,11 @@ export class MapSerpElementItem  extends BaseSerpApiElementItem   implements IMa
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -2293,6 +2408,7 @@ export class MapSerpElementItem  extends BaseSerpApiElementItem   implements IMa
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
         }
@@ -2316,6 +2432,7 @@ export class MapSerpElementItem  extends BaseSerpApiElementItem   implements IMa
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         return data;
@@ -2330,6 +2447,9 @@ export interface IAppSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *contains arrays of elements available in the list* */
         items?: AppElement[] | undefined
@@ -2349,6 +2469,11 @@ export class AppSerpElementItem  extends BaseSerpApiElementItem   implements IAp
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -2372,6 +2497,7 @@ export class AppSerpElementItem  extends BaseSerpApiElementItem   implements IAp
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -2399,6 +2525,7 @@ export class AppSerpElementItem  extends BaseSerpApiElementItem   implements IAp
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -2420,6 +2547,9 @@ export interface ILocalPackSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -2463,6 +2593,11 @@ export class LocalPackSerpElementItem  extends BaseSerpApiElementItem   implemen
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -2526,6 +2661,7 @@ export class LocalPackSerpElementItem  extends BaseSerpApiElementItem   implemen
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.description = data["description"];
             this.domain = data["domain"];
@@ -2556,6 +2692,7 @@ export class LocalPackSerpElementItem  extends BaseSerpApiElementItem   implemen
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["description"] = this.description;
         data["domain"] = this.domain;
@@ -2578,6 +2715,9 @@ export interface ICarouselSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -2599,6 +2739,11 @@ export class CarouselSerpElementItem  extends BaseSerpApiElementItem   implement
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -2627,6 +2772,7 @@ export class CarouselSerpElementItem  extends BaseSerpApiElementItem   implement
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -2655,6 +2801,7 @@ export class CarouselSerpElementItem  extends BaseSerpApiElementItem   implement
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -2678,6 +2825,9 @@ export interface IVideoSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: VideoElement[] | undefined
 
@@ -2696,6 +2846,11 @@ export class VideoSerpElementItem  extends BaseSerpApiElementItem   implements I
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -2719,6 +2874,7 @@ export class VideoSerpElementItem  extends BaseSerpApiElementItem   implements I
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -2746,6 +2902,7 @@ export class VideoSerpElementItem  extends BaseSerpApiElementItem   implements I
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -2768,6 +2925,9 @@ export interface IAnswerBoxSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *text* if there is none, equals `null` */
         text?: string[] | undefined
         
@@ -2789,6 +2949,11 @@ export class AnswerBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *text* if there is none, equals `null` */
@@ -2817,6 +2982,7 @@ export class AnswerBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.text = data["text"];
             if (Array.isArray(data["links"])) {
                 this.links = [];
@@ -2845,6 +3011,7 @@ export class AnswerBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["text"] = this.text;
         data["links"] = null;
         if (Array.isArray(this.links)) {
@@ -2868,6 +3035,9 @@ export interface IShoppingSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -2889,6 +3059,11 @@ export class ShoppingSerpElementItem  extends BaseSerpApiElementItem   implement
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -2917,6 +3092,7 @@ export class ShoppingSerpElementItem  extends BaseSerpApiElementItem   implement
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -2945,6 +3121,7 @@ export class ShoppingSerpElementItem  extends BaseSerpApiElementItem   implement
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -2967,6 +3144,9 @@ export interface IGoogleFlightsSerpElementItem  extends IBaseSerpApiElementItem 
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -2992,6 +3172,11 @@ export class GoogleFlightsSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3025,6 +3210,7 @@ export class GoogleFlightsSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -3054,6 +3240,7 @@ export class GoogleFlightsSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -3077,6 +3264,9 @@ export interface IEventsSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -3102,6 +3292,11 @@ export class EventsSerpElementItem  extends BaseSerpApiElementItem   implements 
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3135,6 +3330,7 @@ export class EventsSerpElementItem  extends BaseSerpApiElementItem   implements 
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -3164,6 +3360,7 @@ export class EventsSerpElementItem  extends BaseSerpApiElementItem   implements 
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -3188,6 +3385,9 @@ export interface IRelatedSearchesSerpElementItem  extends IBaseSerpApiElementIte
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: string[] | undefined
 
@@ -3206,6 +3406,11 @@ export class RelatedSearchesSerpElementItem  extends BaseSerpApiElementItem   im
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -3229,6 +3434,7 @@ export class RelatedSearchesSerpElementItem  extends BaseSerpApiElementItem   im
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.items = data["items"];
         }
     }
@@ -3251,6 +3457,7 @@ export class RelatedSearchesSerpElementItem  extends BaseSerpApiElementItem   im
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = this.items;
         return data;
     }
@@ -3264,6 +3471,9 @@ export interface IMultiCarouselSerpElementItem  extends IBaseSerpApiElementItem 
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *contains arrays of elements available in the list* */
         items?: MultiCarouselElement[] | undefined
@@ -3283,6 +3493,11 @@ export class MultiCarouselSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -3306,6 +3521,7 @@ export class MultiCarouselSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -3333,6 +3549,7 @@ export class MultiCarouselSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -3355,6 +3572,9 @@ export interface IRecipesSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: RecipesElement[] | undefined
 
@@ -3373,6 +3593,11 @@ export class RecipesSerpElementItem  extends BaseSerpApiElementItem   implements
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -3396,6 +3621,7 @@ export class RecipesSerpElementItem  extends BaseSerpApiElementItem   implements
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -3423,6 +3649,7 @@ export class RecipesSerpElementItem  extends BaseSerpApiElementItem   implements
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -3445,6 +3672,9 @@ export interface ITopSightsSerpElementItem  extends IBaseSerpApiElementItem    {
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -3466,6 +3696,11 @@ export class TopSightsSerpElementItem  extends BaseSerpApiElementItem   implemen
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3494,6 +3729,7 @@ export class TopSightsSerpElementItem  extends BaseSerpApiElementItem   implemen
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -3522,6 +3758,7 @@ export class TopSightsSerpElementItem  extends BaseSerpApiElementItem   implemen
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -3544,6 +3781,9 @@ export interface IScholarlyArticlesSerpElementItem  extends IBaseSerpApiElementI
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -3569,6 +3809,11 @@ export class ScholarlyArticlesSerpElementItem  extends BaseSerpApiElementItem   
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3602,6 +3847,7 @@ export class ScholarlyArticlesSerpElementItem  extends BaseSerpApiElementItem   
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             if (Array.isArray(data["items"])) {
@@ -3631,6 +3877,7 @@ export class ScholarlyArticlesSerpElementItem  extends BaseSerpApiElementItem   
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["items"] = null;
@@ -3655,6 +3902,9 @@ export interface IPopularProductsSerpElementItem  extends IBaseSerpApiElementIte
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -3676,6 +3926,11 @@ export class PopularProductsSerpElementItem  extends BaseSerpApiElementItem   im
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3704,6 +3959,7 @@ export class PopularProductsSerpElementItem  extends BaseSerpApiElementItem   im
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -3732,6 +3988,7 @@ export class PopularProductsSerpElementItem  extends BaseSerpApiElementItem   im
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -3754,6 +4011,9 @@ export interface IStocksBoxSerpElementItem  extends IBaseSerpApiElementItem    {
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -3794,6 +4054,11 @@ export class StocksBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -3852,6 +4117,7 @@ export class StocksBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.source = data["source"];
             this.snippet = data["snippet"];
@@ -3881,6 +4147,7 @@ export class StocksBoxSerpElementItem  extends BaseSerpApiElementItem   implemen
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["source"] = this.source;
         data["snippet"] = this.snippet;
@@ -3902,6 +4169,9 @@ export interface IFindResultsOnSerpElementItem  extends IBaseSerpApiElementItem 
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: FindResultsOnElement[] | undefined
 
@@ -3920,6 +4190,11 @@ export class FindResultsOnSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -3943,6 +4218,7 @@ export class FindResultsOnSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -3970,6 +4246,7 @@ export class FindResultsOnSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -3992,6 +4269,9 @@ export interface IQuestionsAndAnswersSerpElementItem  extends IBaseSerpApiElemen
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *contains arrays of elements available in the list* */
         items?: QuestionsAndAnswersElement[] | undefined
 
@@ -4010,6 +4290,11 @@ export class QuestionsAndAnswersSerpElementItem  extends BaseSerpApiElementItem 
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *contains arrays of elements available in the list* */
@@ -4033,6 +4318,7 @@ export class QuestionsAndAnswersSerpElementItem  extends BaseSerpApiElementItem 
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
@@ -4060,6 +4346,7 @@ export class QuestionsAndAnswersSerpElementItem  extends BaseSerpApiElementItem 
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["items"] = null;
         if (Array.isArray(this.items)) {
             data["items"] = [];
@@ -4081,6 +4368,9 @@ export interface IHotelsPackSerpElementItem  extends IBaseSerpApiElementItem    
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -4109,6 +4399,11 @@ export class HotelsPackSerpElementItem  extends BaseSerpApiElementItem   impleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4147,6 +4442,7 @@ export class HotelsPackSerpElementItem  extends BaseSerpApiElementItem   impleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.date_from = data["date_from"];
             this.date_to = data["date_to"];
@@ -4177,6 +4473,7 @@ export class HotelsPackSerpElementItem  extends BaseSerpApiElementItem   impleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["date_from"] = this.date_from;
         data["date_to"] = this.date_to;
@@ -4202,6 +4499,9 @@ export interface ICommercialUnitsSerpElementItem  extends IBaseSerpApiElementIte
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -4223,6 +4523,11 @@ export class CommercialUnitsSerpElementItem  extends BaseSerpApiElementItem   im
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4251,6 +4556,7 @@ export class CommercialUnitsSerpElementItem  extends BaseSerpApiElementItem   im
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -4279,6 +4585,7 @@ export class CommercialUnitsSerpElementItem  extends BaseSerpApiElementItem   im
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -4301,6 +4608,9 @@ export interface ILocalServicesSerpElementItem  extends IBaseSerpApiElementItem 
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -4329,6 +4639,11 @@ export class LocalServicesSerpElementItem  extends BaseSerpApiElementItem   impl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4367,6 +4682,7 @@ export class LocalServicesSerpElementItem  extends BaseSerpApiElementItem   impl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             this.domain = data["domain"];
@@ -4397,6 +4713,7 @@ export class LocalServicesSerpElementItem  extends BaseSerpApiElementItem   impl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["domain"] = this.domain;
@@ -4422,6 +4739,9 @@ export interface IGoogleHotelsSerpElementItem  extends IBaseSerpApiElementItem  
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *unique hotel identifier* unique hotel identifier assigned by Google; example: `'CgoIjaeSlI6CnNpVEAE'` */
         hotel_identifier?: string | undefined
         
@@ -4446,6 +4766,11 @@ export class GoogleHotelsSerpElementItem  extends BaseSerpApiElementItem   imple
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *unique hotel identifier* unique hotel identifier assigned by Google; example: `'CgoIjaeSlI6CnNpVEAE'` */
@@ -4479,6 +4804,7 @@ export class GoogleHotelsSerpElementItem  extends BaseSerpApiElementItem   imple
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.hotel_identifier = data["hotel_identifier"];
             this.url = data["url"];
             this.cid = data["cid"];
@@ -4503,6 +4829,7 @@ export class GoogleHotelsSerpElementItem  extends BaseSerpApiElementItem   imple
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["hotel_identifier"] = this.hotel_identifier;
         data["url"] = this.url;
         data["cid"] = this.cid;
@@ -4518,6 +4845,9 @@ export interface IMathSolverSerpElementItem  extends IBaseSerpApiElementItem    
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -4546,6 +4876,11 @@ export class MathSolverSerpElementItem  extends BaseSerpApiElementItem   impleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4584,6 +4919,7 @@ export class MathSolverSerpElementItem  extends BaseSerpApiElementItem   impleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.result = data["result"];
             if (Array.isArray(data["items"])) {
@@ -4619,6 +4955,7 @@ export class MathSolverSerpElementItem  extends BaseSerpApiElementItem   impleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["result"] = this.result;
         data["items"] = null;
@@ -4652,6 +4989,9 @@ export interface ICurrencyBoxSerpElementItem  extends IBaseSerpApiElementItem   
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *the value of the rating* */
         value?: number | undefined
         
@@ -4664,7 +5004,7 @@ export interface ICurrencyBoxSerpElementItem  extends IBaseSerpApiElementItem   
         /** *converted currency* */
         converted_currency?: string | undefined
         
-        /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+        /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
         timestamp?: string | undefined
         
         /** *table present in the element* the header and content of the table present in the element */
@@ -4690,6 +5030,11 @@ export class CurrencyBoxSerpElementItem  extends BaseSerpApiElementItem   implem
     rank_absolute?: number | undefined;
 
     
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
+
+    
     /** *the value of the rating* */
 
     value?: number | undefined;
@@ -4710,7 +5055,7 @@ export class CurrencyBoxSerpElementItem  extends BaseSerpApiElementItem   implem
     converted_currency?: string | undefined;
 
     
-    /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+    /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
 
     timestamp?: string | undefined;
 
@@ -4741,6 +5086,7 @@ export class CurrencyBoxSerpElementItem  extends BaseSerpApiElementItem   implem
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.value = data["value"];
             this.converted_value = data["converted_value"];
             this.currency = data["currency"];
@@ -4769,6 +5115,7 @@ export class CurrencyBoxSerpElementItem  extends BaseSerpApiElementItem   implem
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["value"] = this.value;
         data["converted_value"] = this.converted_value;
         data["currency"] = this.currency;
@@ -4788,6 +5135,9 @@ export interface IProductConsiderationsSerpElementItem  extends IBaseSerpApiElem
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -4810,6 +5160,11 @@ export class ProductConsiderationsSerpElementItem  extends BaseSerpApiElementIte
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4838,6 +5193,7 @@ export class ProductConsiderationsSerpElementItem  extends BaseSerpApiElementIte
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -4866,6 +5222,7 @@ export class ProductConsiderationsSerpElementItem  extends BaseSerpApiElementIte
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -4889,6 +5246,9 @@ export interface IShortVideosSerpElementItem  extends IBaseSerpApiElementItem   
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -4910,6 +5270,11 @@ export class ShortVideosSerpElementItem  extends BaseSerpApiElementItem   implem
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -4938,6 +5303,7 @@ export class ShortVideosSerpElementItem  extends BaseSerpApiElementItem   implem
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -4966,6 +5332,7 @@ export class ShortVideosSerpElementItem  extends BaseSerpApiElementItem   implem
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -4989,6 +5356,9 @@ export interface IRefineProductsSerpElementItem  extends IBaseSerpApiElementItem
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -5010,6 +5380,11 @@ export class RefineProductsSerpElementItem  extends BaseSerpApiElementItem   imp
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5038,6 +5413,7 @@ export class RefineProductsSerpElementItem  extends BaseSerpApiElementItem   imp
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -5066,6 +5442,7 @@ export class RefineProductsSerpElementItem  extends BaseSerpApiElementItem   imp
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -5089,6 +5466,9 @@ export interface IPerspectivesSerpElementItem  extends IBaseSerpApiElementItem  
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -5110,6 +5490,11 @@ export class PerspectivesSerpElementItem  extends BaseSerpApiElementItem   imple
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5138,6 +5523,7 @@ export class PerspectivesSerpElementItem  extends BaseSerpApiElementItem   imple
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -5166,6 +5552,7 @@ export class PerspectivesSerpElementItem  extends BaseSerpApiElementItem   imple
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -5189,6 +5576,9 @@ export interface IDiscussionsAndForumsSerpElementItem  extends IBaseSerpApiEleme
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -5210,6 +5600,11 @@ export class DiscussionsAndForumsSerpElementItem  extends BaseSerpApiElementItem
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5238,6 +5633,7 @@ export class DiscussionsAndForumsSerpElementItem  extends BaseSerpApiElementItem
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -5266,6 +5662,7 @@ export class DiscussionsAndForumsSerpElementItem  extends BaseSerpApiElementItem
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -5289,6 +5686,9 @@ export interface ICompareSitesSerpElementItem  extends IBaseSerpApiElementItem  
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -5310,6 +5710,11 @@ export class CompareSitesSerpElementItem  extends BaseSerpApiElementItem   imple
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5338,6 +5743,7 @@ export class CompareSitesSerpElementItem  extends BaseSerpApiElementItem   imple
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -5366,6 +5772,7 @@ export class CompareSitesSerpElementItem  extends BaseSerpApiElementItem   imple
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -5388,6 +5795,9 @@ export interface IKnowledgeGraphCarouselItemSerpElementItem  extends IBaseSerpAp
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -5416,6 +5826,11 @@ export class KnowledgeGraphCarouselItemSerpElementItem  extends BaseSerpApiEleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5454,6 +5869,7 @@ export class KnowledgeGraphCarouselItemSerpElementItem  extends BaseSerpApiEleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             this.link = data["link"] ? LinkElement.fromJS(data["link"]) : <any>undefined;
@@ -5484,6 +5900,7 @@ export class KnowledgeGraphCarouselItemSerpElementItem  extends BaseSerpApiEleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["link"] = this.link ? LinkElement.fromJS(this.link)?.toJSON() : <any>undefined;
@@ -5509,6 +5926,9 @@ export interface IKnowledgeGraphDescriptionItemSerpElementItem  extends IBaseSer
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *reference text* text snippet from the page that was used to generate the `ai_overview_element` */
         text?: string | undefined
         
@@ -5530,6 +5950,11 @@ export class KnowledgeGraphDescriptionItemSerpElementItem  extends BaseSerpApiEl
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *reference text* text snippet from the page that was used to generate the `ai_overview_element` */
@@ -5558,6 +5983,7 @@ export class KnowledgeGraphDescriptionItemSerpElementItem  extends BaseSerpApiEl
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.text = data["text"];
             if (Array.isArray(data["links"])) {
                 this.links = [];
@@ -5586,6 +6012,7 @@ export class KnowledgeGraphDescriptionItemSerpElementItem  extends BaseSerpApiEl
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["text"] = this.text;
         data["links"] = null;
         if (Array.isArray(this.links)) {
@@ -5609,6 +6036,9 @@ export interface IKnowledgeGraphImagesItemSerpElementItem  extends IBaseSerpApiE
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *link of the element* */
         link?: LinkElement | undefined
         
@@ -5630,6 +6060,11 @@ export class KnowledgeGraphImagesItemSerpElementItem  extends BaseSerpApiElement
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *link of the element* */
@@ -5658,6 +6093,7 @@ export class KnowledgeGraphImagesItemSerpElementItem  extends BaseSerpApiElement
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.link = data["link"] ? LinkElement.fromJS(data["link"]) : <any>undefined;
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -5686,6 +6122,7 @@ export class KnowledgeGraphImagesItemSerpElementItem  extends BaseSerpApiElement
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["link"] = this.link ? LinkElement.fromJS(this.link)?.toJSON() : <any>undefined;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -5708,6 +6145,9 @@ export interface IKnowledgeGraphListItemSerpElementItem  extends IBaseSerpApiEle
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -5736,6 +6176,11 @@ export class KnowledgeGraphListItemSerpElementItem  extends BaseSerpApiElementIt
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5774,6 +6219,7 @@ export class KnowledgeGraphListItemSerpElementItem  extends BaseSerpApiElementIt
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             this.link = data["link"] ? LinkElement.fromJS(data["link"]) : <any>undefined;
@@ -5804,6 +6250,7 @@ export class KnowledgeGraphListItemSerpElementItem  extends BaseSerpApiElementIt
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["link"] = this.link ? LinkElement.fromJS(this.link)?.toJSON() : <any>undefined;
@@ -5828,6 +6275,9 @@ export interface IKnowledgeGraphRowItemSerpElementItem  extends IBaseSerpApiElem
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -5856,6 +6306,11 @@ export class KnowledgeGraphRowItemSerpElementItem  extends BaseSerpApiElementIte
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -5894,6 +6349,7 @@ export class KnowledgeGraphRowItemSerpElementItem  extends BaseSerpApiElementIte
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             this.text = data["text"];
@@ -5924,6 +6380,7 @@ export class KnowledgeGraphRowItemSerpElementItem  extends BaseSerpApiElementIte
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["text"] = this.text;
@@ -5948,6 +6405,9 @@ export interface IKnowledgeGraphHotelsBookingItemSerpElementItem  extends IBaseS
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -5979,6 +6439,11 @@ export class KnowledgeGraphHotelsBookingItemSerpElementItem  extends BaseSerpApi
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -6022,6 +6487,7 @@ export class KnowledgeGraphHotelsBookingItemSerpElementItem  extends BaseSerpApi
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.date_from = data["date_from"];
             this.date_to = data["date_to"];
@@ -6053,6 +6519,7 @@ export class KnowledgeGraphHotelsBookingItemSerpElementItem  extends BaseSerpApi
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["date_from"] = this.date_from;
         data["date_to"] = this.date_to;
@@ -6079,6 +6546,9 @@ export interface IKnowledgeGraphExpandedItemSerpElementItem  extends IBaseSerpAp
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -6103,6 +6573,11 @@ export class KnowledgeGraphExpandedItemSerpElementItem  extends BaseSerpApiEleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -6136,6 +6611,7 @@ export class KnowledgeGraphExpandedItemSerpElementItem  extends BaseSerpApiEleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             if (Array.isArray(data["expanded_element"])) {
@@ -6165,6 +6641,7 @@ export class KnowledgeGraphExpandedItemSerpElementItem  extends BaseSerpApiEleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["expanded_element"] = null;
@@ -6188,6 +6665,9 @@ export interface IKnowledgeGraphPartItemSerpElementItem  extends IBaseSerpApiEle
         
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
+        
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the row* */
         title?: string | undefined
@@ -6216,6 +6696,11 @@ export class KnowledgeGraphPartItemSerpElementItem  extends BaseSerpApiElementIt
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -6254,6 +6739,7 @@ export class KnowledgeGraphPartItemSerpElementItem  extends BaseSerpApiElementIt
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             this.text = data["text"];
@@ -6284,6 +6770,7 @@ export class KnowledgeGraphPartItemSerpElementItem  extends BaseSerpApiElementIt
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["text"] = this.text;
@@ -6309,6 +6796,9 @@ export interface IKnowledgeGraphShoppingItemSerpElementItem  extends IBaseSerpAp
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *title of the row* */
         title?: string | undefined
         
@@ -6333,6 +6823,11 @@ export class KnowledgeGraphShoppingItemSerpElementItem  extends BaseSerpApiEleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the row* */
@@ -6366,6 +6861,7 @@ export class KnowledgeGraphShoppingItemSerpElementItem  extends BaseSerpApiEleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.data_attrid = data["data_attrid"];
             if (Array.isArray(data["items"])) {
@@ -6395,6 +6891,7 @@ export class KnowledgeGraphShoppingItemSerpElementItem  extends BaseSerpApiEleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["data_attrid"] = this.data_attrid;
         data["items"] = null;
@@ -6413,6 +6910,9 @@ export class KnowledgeGraphShoppingItemSerpElementItem  extends BaseSerpApiEleme
  
 export interface IKnowledgeGraphAiOverviewItemSerpElementItem  extends IBaseSerpApiElementItem    {
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *indicates whether the element is loaded asynchronously* if `true`, the `ai_overview` element is loaded asynchronously; if `false`, the `ai_overview` element is loaded from cache */
         asynchronous_ai_overview?: boolean | undefined
         
@@ -6427,6 +6927,11 @@ export interface IKnowledgeGraphAiOverviewItemSerpElementItem  extends IBaseSerp
     }
 
 export class KnowledgeGraphAiOverviewItemSerpElementItem  extends BaseSerpApiElementItem   implements IKnowledgeGraphAiOverviewItemSerpElementItem {
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *indicates whether the element is loaded asynchronously* if `true`, the `ai_overview` element is loaded asynchronously; if `false`, the `ai_overview` element is loaded from cache */
@@ -6458,6 +6963,7 @@ export class KnowledgeGraphAiOverviewItemSerpElementItem  extends BaseSerpApiEle
                 if (data.hasOwnProperty(property))
                     this[property] = data[property];
             }
+            this.page = data["page"];
             this.asynchronous_ai_overview = data["asynchronous_ai_overview"];
             if (Array.isArray(data["items"])) {
                 this.items = [];
@@ -6490,6 +6996,7 @@ export class KnowledgeGraphAiOverviewItemSerpElementItem  extends BaseSerpApiEle
         super.toJSON(data);
         
         
+        data["page"] = this.page;
         data["asynchronous_ai_overview"] = this.asynchronous_ai_overview;
         data["items"] = null;
         if (Array.isArray(this.items)) {
@@ -6522,6 +7029,9 @@ export interface IAiOverviewSerpElementItem  extends IBaseSerpApiElementItem    
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *indicates whether the element is loaded asynchronously* if `true`, the `ai_overview` element is loaded asynchronously; if `false`, the `ai_overview` element is loaded from cache; to obtain the content of `ai_overview` elements, use the `load_async_ai_overview` parameter in the POST request */
         asynchronous_ai_overview?: boolean | undefined
         
@@ -6549,6 +7059,11 @@ export class AiOverviewSerpElementItem  extends BaseSerpApiElementItem   impleme
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *indicates whether the element is loaded asynchronously* if `true`, the `ai_overview` element is loaded asynchronously; if `false`, the `ai_overview` element is loaded from cache; to obtain the content of `ai_overview` elements, use the `load_async_ai_overview` parameter in the POST request */
@@ -6587,6 +7102,7 @@ export class AiOverviewSerpElementItem  extends BaseSerpApiElementItem   impleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.asynchronous_ai_overview = data["asynchronous_ai_overview"];
             this.markdown = data["markdown"];
             if (Array.isArray(data["items"])) {
@@ -6622,6 +7138,7 @@ export class AiOverviewSerpElementItem  extends BaseSerpApiElementItem   impleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["asynchronous_ai_overview"] = this.asynchronous_ai_overview;
         data["markdown"] = this.markdown;
         data["items"] = null;
@@ -6655,6 +7172,9 @@ export interface IThirdPartyReviewsSerpElementItem  extends IBaseSerpApiElementI
         /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
         rank_absolute?: number | undefined
         
+        /** *search results page number* indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
+        
         /** *the number of reviews* */
         reviews_count?: number | undefined
         
@@ -6682,6 +7202,11 @@ export class ThirdPartyReviewsSerpElementItem  extends BaseSerpApiElementItem   
     /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number* indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *the number of reviews* */
@@ -6720,6 +7245,7 @@ export class ThirdPartyReviewsSerpElementItem  extends BaseSerpApiElementItem   
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.reviews_count = data["reviews_count"];
             this.title = data["title"];
             this.url = data["url"];
@@ -6745,10 +7271,111 @@ export class ThirdPartyReviewsSerpElementItem  extends BaseSerpApiElementItem   
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["reviews_count"] = this.reviews_count;
         data["title"] = this.title;
         data["url"] = this.url;
         data["rating"] = this.rating ? RatingInfo.fromJS(this.rating)?.toJSON() : <any>undefined;
+        return data;
+    }
+}
+
+ 
+export interface IResultsContainerSerpElementItem  extends IBaseSerpApiElementItem    {
+        
+        /** *group rank in SERP* position within a group of elements with identical `type` values; positions of elements with different `type` values are omitted from `rank_group`; always equals `0` for `desktop` */
+        rank_group?: number | undefined
+        
+        /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
+        rank_absolute?: number | undefined
+        
+        /** *title of the row* */
+        title?: string | undefined
+        
+        /** *contains arrays of elements available in the list* */
+        items?: OrganicSerpElementItem[] | undefined
+
+    [key: string]: any;
+
+    }
+
+export class ResultsContainerSerpElementItem  extends BaseSerpApiElementItem   implements IResultsContainerSerpElementItem {
+
+    
+    /** *group rank in SERP* position within a group of elements with identical `type` values; positions of elements with different `type` values are omitted from `rank_group`; always equals `0` for `desktop` */
+
+    rank_group?: number | undefined;
+
+    
+    /** *absolute rank in SERP* absolute position among all the elements in SERP always equals `0` for `desktop` */
+
+    rank_absolute?: number | undefined;
+
+    
+    /** *title of the row* */
+
+    title?: string | undefined;
+
+    
+    /** *contains arrays of elements available in the list* */
+
+    items?: OrganicSerpElementItem[] | undefined;
+
+    [key: string]: any;
+
+
+    constructor(data?: IResultsContainerSerpElementItem) {
+    super(data);
+
+    }
+
+    init(data?: any) {
+        super.init(data);
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    this[property] = data[property];
+            }
+            this.rank_group = data["rank_group"];
+            this.rank_absolute = data["rank_absolute"];
+            this.title = data["title"];
+            if (Array.isArray(data["items"])) {
+                this.items = [];
+                for (let item of data["items"]) {
+                    this.items.push(OrganicSerpElementItem.fromJS(item));
+                }
+            }
+        }
+    }
+
+    static fromJS(data: any): ResultsContainerSerpElementItem {
+        data = typeof data === 'object' ? data : {};
+
+
+        let result = new ResultsContainerSerpElementItem();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+
+         
+        super.toJSON(data);
+        
+        
+        data["rank_group"] = this.rank_group;
+        data["rank_absolute"] = this.rank_absolute;
+        data["title"] = this.title;
+        data["items"] = null;
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items) {
+                if (item && typeof item.toJSON === "function") {
+                    data["items"].push(item?.toJSON());
+                }
+            }
+        }
         return data;
     }
 }
@@ -6761,6 +7388,9 @@ export interface IDictionarySerpElementItem  extends IBaseSerpApiElementItem    
         
         /** *absolute rank in SERP*             absolute position among all the elements in SERP */
         rank_absolute?: number | undefined
+        
+        /** *search results page number*             indicates the number of the SERP page on which the element is located */
+        page?: number | undefined
         
         /** *title of the result in SERP* */
         title?: string | undefined
@@ -6801,6 +7431,11 @@ export class DictionarySerpElementItem  extends BaseSerpApiElementItem   impleme
     /** *absolute rank in SERP*             absolute position among all the elements in SERP */
 
     rank_absolute?: number | undefined;
+
+    
+    /** *search results page number*             indicates the number of the SERP page on which the element is located */
+
+    page?: number | undefined;
 
     
     /** *title of the result in SERP* */
@@ -6859,6 +7494,7 @@ export class DictionarySerpElementItem  extends BaseSerpApiElementItem   impleme
             }
             this.rank_group = data["rank_group"];
             this.rank_absolute = data["rank_absolute"];
+            this.page = data["page"];
             this.title = data["title"];
             this.url = data["url"];
             this.domain = data["domain"];
@@ -6893,6 +7529,7 @@ export class DictionarySerpElementItem  extends BaseSerpApiElementItem   impleme
         
         data["rank_group"] = this.rank_group;
         data["rank_absolute"] = this.rank_absolute;
+        data["page"] = this.page;
         data["title"] = this.title;
         data["url"] = this.url;
         data["domain"] = this.domain;

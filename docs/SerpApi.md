@@ -21,6 +21,14 @@ All URIs are relative to *https://api.dataforseo.com*
 [**googleOrganicLiveRegular**](SerpApi.md#googleOrganicLiveRegular) | **POST**  /v3/serp/google/organic/live/regular  |
 [**googleOrganicLiveAdvanced**](SerpApi.md#googleOrganicLiveAdvanced) | **POST**  /v3/serp/google/organic/live/advanced  |
 [**googleOrganicLiveHtml**](SerpApi.md#googleOrganicLiveHtml) | **POST**  /v3/serp/google/organic/live/html  |
+[**googleWebModeTaskPost**](SerpApi.md#googleWebModeTaskPost) | **POST**  /v3/serp/google/web_mode/task_post  |
+[**googleWebModeTasksReady**](SerpApi.md#googleWebModeTasksReady) | **GET**  /v3/serp/google/web_mode/tasks_ready  |
+[**googleWebModeTaskGetAdvanced**](SerpApi.md#googleWebModeTaskGetAdvanced) | **GET**  /v3/serp/google/web_mode/task_get/advanced/{id}  |
+[**googleWebModeTaskGetRegular**](SerpApi.md#googleWebModeTaskGetRegular) | **GET**  /v3/serp/google/web_mode/task_get/regular/{id}  |
+[**googleWebModeTaskGetHtml**](SerpApi.md#googleWebModeTaskGetHtml) | **GET**  /v3/serp/google/web_mode/task_get/html/{id}  |
+[**googleWebModeLiveAdvanced**](SerpApi.md#googleWebModeLiveAdvanced) | **POST**  /v3/serp/google/web_mode/live/advanced  |
+[**googleWebModeLiveRegular**](SerpApi.md#googleWebModeLiveRegular) | **POST**  /v3/serp/google/web_mode/live/regular  |
+[**googleWebModeLiveHtml**](SerpApi.md#googleWebModeLiveHtml) | **POST**  /v3/serp/google/web_mode/live/html  |
 [**googleAiModeLanguages**](SerpApi.md#googleAiModeLanguages) | **GET**  /v3/serp/google/ai_mode/languages  |
 [**googleAiModeTaskPost**](SerpApi.md#googleAiModeTaskPost) | **POST**  /v3/serp/google/ai_mode/task_post  |
 [**googleAiModeTasksReady**](SerpApi.md#googleAiModeTasksReady) | **GET**  /v3/serp/google/ai_mode/tasks_ready  |
@@ -208,8 +216,8 @@ All URIs are relative to *https://api.dataforseo.com*
  });
 
  let task = new SerpIdListRequestInfo();
- task.datetime_from = "2026-11-19 16:16:03 +00:00";
- task.datetime_to = "2026-11-21 16:16:03 +00:00";
+ task.datetime_from = "2026-12-13 08:33:21 +00:00";
+ task.datetime_to = "2026-12-15 08:33:21 +00:00";
  task.limit = 10;
  task.offset = 0;
  task.sort = "desc";
@@ -1157,6 +1165,481 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**SerpGoogleOrganicLiveHtmlResponseInfo**](SerpGoogleOrganicLiveHtmlResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskPost"></a>
+# **googleWebModeTaskPost**
+> SerpGoogleWebModeTaskPostResponseInfo googleWebModeTaskPost()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let task = new SerpGoogleWebModeTaskPostRequestInfo();
+ task.language_code = "en";
+ task.location_code = 2840;
+ task.keyword = "albert einstein";
+ task.device = "desktop";
+ task.resolve_goto_urls = true;
+ task.priority = 2;
+ task.tag = "some_string_123";
+ task.postback_url = "https://your-server.com/postbackscript.php";
+ task.postback_data = "advanced";
+ let response = await api.googleWebModeTaskPost([task]);
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **** | [**List&lt;SerpGoogleWebModeTaskPostRequestInfo[]&gt;**](SerpGoogleWebModeTaskPostRequestInfo[].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskPostResponseInfo**](SerpGoogleWebModeTaskPostResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTasksReady"></a>
+# **googleWebModeTasksReady**
+> SerpGoogleWebModeTasksReadyResponseInfo googleWebModeTasksReady()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let response = await api.googleWebModeTasksReady();
+```
+
+### Parameters
+
+
+    
+This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTasksReadyResponseInfo**](SerpGoogleWebModeTasksReadyResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetAdvanced"></a>
+# **googleWebModeTaskGetAdvanced**
+> SerpGoogleWebModeTaskGetAdvancedResponseInfo googleWebModeTaskGetAdvanced()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let id = "00000000-0000-0000-0000-000000000000";
+ let response = await api.googleWebModeTaskGetAdvanced(id);
+```
+
+### Parameters
+
+
+    
+This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetAdvancedResponseInfo**](SerpGoogleWebModeTaskGetAdvancedResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetRegular"></a>
+# **googleWebModeTaskGetRegular**
+> SerpGoogleWebModeTaskGetRegularResponseInfo googleWebModeTaskGetRegular()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let id = "00000000-0000-0000-0000-000000000000";
+ let response = await api.googleWebModeTaskGetRegular(id);
+```
+
+### Parameters
+
+
+    
+This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetRegularResponseInfo**](SerpGoogleWebModeTaskGetRegularResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeTaskGetHtml"></a>
+# **googleWebModeTaskGetHtml**
+> SerpGoogleWebModeTaskGetHtmlResponseInfo googleWebModeTaskGetHtml()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let id = "00000000-0000-0000-0000-000000000000";
+ let response = await api.googleWebModeTaskGetHtml(id);
+```
+
+### Parameters
+
+
+    
+This endpoint does not need any parameter.
+    
+
+
+### Return type
+
+[**SerpGoogleWebModeTaskGetHtmlResponseInfo**](SerpGoogleWebModeTaskGetHtmlResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveAdvanced"></a>
+# **googleWebModeLiveAdvanced**
+> SerpGoogleWebModeLiveAdvancedResponseInfo googleWebModeLiveAdvanced()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let task = new SerpGoogleWebModeLiveAdvancedRequestInfo();
+ task.language_code = "en";
+ task.location_code = 2840;
+ task.keyword = "albert einstein";
+ task.resolve_goto_urls = true;
+ let response = await api.googleWebModeLiveAdvanced([task]);
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **** | [**List&lt;SerpGoogleWebModeLiveAdvancedRequestInfo[]&gt;**](SerpGoogleWebModeLiveAdvancedRequestInfo[].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveAdvancedResponseInfo**](SerpGoogleWebModeLiveAdvancedResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveRegular"></a>
+# **googleWebModeLiveRegular**
+> SerpGoogleWebModeLiveRegularResponseInfo googleWebModeLiveRegular()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let task = new SerpGoogleWebModeLiveRegularRequestInfo();
+ task.language_code = "en";
+ task.location_code = 2840;
+ task.keyword = "albert einstein";
+ task.resolve_goto_urls = true;
+ let response = await api.googleWebModeLiveRegular([task]);
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **** | [**List&lt;SerpGoogleWebModeLiveRegularRequestInfo[]&gt;**](SerpGoogleWebModeLiveRegularRequestInfo[].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveRegularResponseInfo**](SerpGoogleWebModeLiveRegularResponseInfo.md)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful operation |  -  |
+
+<a id="googleWebModeLiveHtml"></a>
+# **googleWebModeLiveHtml**
+> SerpGoogleWebModeLiveHtmlResponseInfo googleWebModeLiveHtml()
+
+
+### Example
+```typescript
+ const username = 'USERNAME';
+ const password = 'PASSWORD';
+
+ let api = new SerpApi("https://api.dataforseo.com", {
+   fetch: (url: RequestInfo, init?: RequestInit): Promise<Response> => {
+     const token = btoa(`${username}:${password}`);
+     const authHeader = { 'Authorization': `Basic ${token}` };
+
+     const newInit: RequestInit = {
+       ...init,
+       headers: {
+       ...init?.headers,
+       ...authHeader,
+     }
+   };
+
+   return fetch(url, newInit);
+   }
+ });
+
+ let task = new SerpGoogleWebModeLiveHtmlRequestInfo();
+ task.language_code = "en";
+ task.location_code = 2840;
+ task.keyword = "albert einstein";
+ let response = await api.googleWebModeLiveHtml([task]);
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **** | [**List&lt;SerpGoogleWebModeLiveHtmlRequestInfo[]&gt;**](SerpGoogleWebModeLiveHtmlRequestInfo[].md)|  | [optional] |
+
+
+
+### Return type
+
+[**SerpGoogleWebModeLiveHtmlResponseInfo**](SerpGoogleWebModeLiveHtmlResponseInfo.md)
 
 ### Authorization
 

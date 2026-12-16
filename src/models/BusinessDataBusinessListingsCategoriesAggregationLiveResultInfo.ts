@@ -13,7 +13,7 @@ export interface IBusinessDataBusinessListingsCategoriesAggregationLiveResultInf
         offset?: string | undefined
         
         /** *token for subsequent requests* by specifying the unique `offset_token` when setting a new task, you will get the subsequent results of the initial task; `offset_token` values are unique for each subsequent task */
-        offset_token?: any | undefined
+        offset_token?: string | undefined
         
         /** *encountered item types* types of search engine results encountered in the `items` array; possible item types: `business_category` */
         items?: BusinessDataBusinessListingsCategoriesAggregationLiveItem[] | undefined
@@ -42,7 +42,7 @@ export class BusinessDataBusinessListingsCategoriesAggregationLiveResultInfo  im
     
     /** *token for subsequent requests* by specifying the unique `offset_token` when setting a new task, you will get the subsequent results of the initial task; `offset_token` values are unique for each subsequent task */
 
-    offset_token?: any | undefined;
+    offset_token?: string | undefined;
 
     
     /** *encountered item types* types of search engine results encountered in the `items` array; possible item types: `business_category` */

@@ -15,6 +15,9 @@ export interface ISerpGoogleAiModeTaskPostRequestInfo   {
         /** *device type* optional field return results for a specific device type can take the values:`desktop`, `mobile` default value: `desktop` */
         device?: string | undefined
         
+        /** *return expanded citation bar in HTML results* optional field when enabled, the endpoint will return HTML data from the expanded citation bar; default value: `false` */
+        expand_citations?: boolean | undefined
+        
         /** *notification URL of a completed task* optional field when a task is completed we will notify you by GET request sent to the URL you have specified you can use the ‘$id’ string as a `$id` variable and ‘$tag’ as urlencoded `$tag` variable. We will set the necessary values before sending the request. example: `http://your-server.com/pingscript?id=$id` `http://your-server.com/pingscript?id=$id&tag=$tag` **Note:** special characters in `pingback_url` will be urlencoded; i.a., the `#` character will be encoded into `%23` learn more on our [Help Center](https://dataforseo.com/help-center/pingbacks-postbacks-with-dataforseo-api) */
         pingback_url?: string | undefined
         
@@ -81,6 +84,11 @@ export class SerpGoogleAiModeTaskPostRequestInfo  implements ISerpGoogleAiModeTa
     /** *device type* optional field return results for a specific device type can take the values:`desktop`, `mobile` default value: `desktop` */
 
     device?: string | undefined;
+
+    
+    /** *return expanded citation bar in HTML results* optional field when enabled, the endpoint will return HTML data from the expanded citation bar; default value: `false` */
+
+    expand_citations?: boolean | undefined;
 
     
     /** *notification URL of a completed task* optional field when a task is completed we will notify you by GET request sent to the URL you have specified you can use the ‘$id’ string as a `$id` variable and ‘$tag’ as urlencoded `$tag` variable. We will set the necessary values before sending the request. example: `http://your-server.com/pingscript?id=$id` `http://your-server.com/pingscript?id=$id&tag=$tag` **Note:** special characters in `pingback_url` will be urlencoded; i.a., the `#` character will be encoded into `%23` learn more on our [Help Center](https://dataforseo.com/help-center/pingbacks-postbacks-with-dataforseo-api) */
@@ -167,6 +175,7 @@ export class SerpGoogleAiModeTaskPostRequestInfo  implements ISerpGoogleAiModeTa
             this.language_code = data["language_code"];
             this.priority = data["priority"];
             this.device = data["device"];
+            this.expand_citations = data["expand_citations"];
             this.pingback_url = data["pingback_url"];
             this.postback_url = data["postback_url"];
             this.postback_data = data["postback_data"];
@@ -201,6 +210,7 @@ export class SerpGoogleAiModeTaskPostRequestInfo  implements ISerpGoogleAiModeTa
         data["language_code"] = this.language_code;
         data["priority"] = this.priority;
         data["device"] = this.device;
+        data["expand_citations"] = this.expand_citations;
         data["pingback_url"] = this.pingback_url;
         data["postback_url"] = this.postback_url;
         data["postback_data"] = this.postback_data;

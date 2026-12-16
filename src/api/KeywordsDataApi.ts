@@ -26,7 +26,6 @@ import { KeywordsDataGoogleAdsKeywordsForKeywordsLiveRequestInfo } from "./../mo
 import { KeywordsDataGoogleAdsKeywordsForKeywordsLiveResponseInfo } from "./../models/KeywordsDataGoogleAdsKeywordsForKeywordsLiveResponseInfo";
 import { KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostRequestInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostRequestInfo";
 import { KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostResponseInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostResponseInfo";
-import { KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo";
 import { KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResponseInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResponseInfo";
 import { KeywordsDataGoogleAdsAdTrafficByKeywordsLiveRequestInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsLiveRequestInfo";
 import { KeywordsDataGoogleAdsAdTrafficByKeywordsLiveResponseInfo } from "./../models/KeywordsDataGoogleAdsAdTrafficByKeywordsLiveResponseInfo";
@@ -54,7 +53,7 @@ import { KeywordsDataBingLocationsResponseInfo } from "./../models/KeywordsDataB
 import { KeywordsDataBingLanguagesResponseInfo } from "./../models/KeywordsDataBingLanguagesResponseInfo";
 import { KeywordsDataBingSearchVolumeTaskPostRequestInfo } from "./../models/KeywordsDataBingSearchVolumeTaskPostRequestInfo";
 import { KeywordsDataBingSearchVolumeTaskPostResponseInfo } from "./../models/KeywordsDataBingSearchVolumeTaskPostResponseInfo";
-import { KeywordsDataBingSearchVolumeTasksReadyResponseInfo } from "./../models/KeywordsDataBingSearchVolumeTasksReadyResponseInfo";
+import { KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo";
 import { KeywordsDataBingSearchVolumeTaskGetResponseInfo } from "./../models/KeywordsDataBingSearchVolumeTaskGetResponseInfo";
 import { KeywordsDataBingSearchVolumeLiveRequestInfo } from "./../models/KeywordsDataBingSearchVolumeLiveRequestInfo";
 import { KeywordsDataBingSearchVolumeLiveResponseInfo } from "./../models/KeywordsDataBingSearchVolumeLiveResponseInfo";
@@ -68,20 +67,17 @@ import { KeywordsDataBingAudienceEstimationLiveRequestInfo } from "./../models/K
 import { KeywordsDataBingAudienceEstimationLiveResponseInfo } from "./../models/KeywordsDataBingAudienceEstimationLiveResponseInfo";
 import { KeywordsDataBingKeywordsForSiteTaskPostRequestInfo } from "./../models/KeywordsDataBingKeywordsForSiteTaskPostRequestInfo";
 import { KeywordsDataBingKeywordsForSiteTaskPostResponseInfo } from "./../models/KeywordsDataBingKeywordsForSiteTaskPostResponseInfo";
-import { KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo } from "./../models/KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo";
 import { KeywordsDataBingKeywordsForSiteTaskGetResponseInfo } from "./../models/KeywordsDataBingKeywordsForSiteTaskGetResponseInfo";
 import { KeywordsDataBingKeywordsForSiteLiveRequestInfo } from "./../models/KeywordsDataBingKeywordsForSiteLiveRequestInfo";
 import { KeywordsDataBingKeywordsForSiteLiveResponseInfo } from "./../models/KeywordsDataBingKeywordsForSiteLiveResponseInfo";
 import { KeywordsDataBingKeywordsForKeywordsTaskPostRequestInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsTaskPostRequestInfo";
 import { KeywordsDataBingKeywordsForKeywordsTaskPostResponseInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsTaskPostResponseInfo";
-import { KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo";
 import { KeywordsDataBingKeywordsForKeywordsTaskGetResponseInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsTaskGetResponseInfo";
 import { KeywordsDataBingKeywordsForKeywordsLiveRequestInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsLiveRequestInfo";
 import { KeywordsDataBingKeywordsForKeywordsLiveResponseInfo } from "./../models/KeywordsDataBingKeywordsForKeywordsLiveResponseInfo";
 import { KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceLocationsAndLanguagesResponseInfo";
 import { KeywordsDataBingKeywordPerformanceTaskPostRequestInfo } from "./../models/KeywordsDataBingKeywordPerformanceTaskPostRequestInfo";
 import { KeywordsDataBingKeywordPerformanceTaskPostResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceTaskPostResponseInfo";
-import { KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo";
 import { KeywordsDataBingKeywordPerformanceTaskGetResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceTaskGetResponseInfo";
 import { KeywordsDataBingKeywordPerformanceLiveRequestInfo } from "./../models/KeywordsDataBingKeywordPerformanceLiveRequestInfo";
 import { KeywordsDataBingKeywordPerformanceLiveResponseInfo } from "./../models/KeywordsDataBingKeywordPerformanceLiveResponseInfo";
@@ -121,7 +117,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -156,7 +152,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -188,7 +184,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -221,7 +217,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -255,7 +251,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -288,7 +284,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -324,7 +320,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -356,7 +352,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -390,7 +386,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -426,7 +422,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -461,7 +457,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -493,7 +489,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -527,7 +523,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -563,7 +559,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -598,7 +594,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -630,7 +626,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -664,7 +660,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -700,7 +696,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -735,7 +731,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -760,39 +756,6 @@ export class KeywordsDataApi {
         }
         return Promise.resolve<KeywordsDataGoogleAdsAdTrafficByKeywordsTaskPostResponseInfo | null>(null as any);
     }
-    googleAdsAdTrafficByKeywordsTasksReady(): Promise<KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/keywords_data/google_ads/ad_traffic_by_keywords/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processGoogleAdsAdTrafficByKeywordsTasksReady(_response);
-        });
-    }
-
-    protected processGoogleAdsAdTrafficByKeywordsTasksReady(response: Response): Promise<KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<KeywordsDataGoogleAdsAdTrafficByKeywordsTasksReadyResponseInfo | null>(null as any);
-    }
     googleAdsAdTrafficByKeywordsTaskGet(id: string): Promise<KeywordsDataGoogleAdsAdTrafficByKeywordsTaskGetResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/keywords_data/google_ads/ad_traffic_by_keywords/task_get/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -801,7 +764,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -837,7 +800,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -869,7 +832,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -903,7 +866,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -936,7 +899,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -969,7 +932,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1005,7 +968,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1037,7 +1000,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1071,7 +1034,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1107,7 +1070,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1139,7 +1102,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1173,7 +1136,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1209,7 +1172,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1244,7 +1207,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1279,7 +1242,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1314,7 +1277,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1346,7 +1309,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1379,7 +1342,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1415,7 +1378,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1440,30 +1403,30 @@ export class KeywordsDataApi {
         }
         return Promise.resolve<KeywordsDataBingSearchVolumeTaskPostResponseInfo | null>(null as any);
     }
-    bingSearchVolumeTasksReady(): Promise<KeywordsDataBingSearchVolumeTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/keywords_data/bing/search_volume/tasks_ready";
+    bingKeywordPerformanceTasksReady(): Promise<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/keywords_data/bing/keyword_performance/tasks_ready";
         url_ = url_.replace(/[?&]$/, "");
         let options_: RequestInit = {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
         return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processBingSearchVolumeTasksReady(_response);
+            return this.processBingKeywordPerformanceTasksReady(_response);
         });
     }
 
-    protected processBingSearchVolumeTasksReady(response: Response): Promise<KeywordsDataBingSearchVolumeTasksReadyResponseInfo | null> {
+    protected processBingKeywordPerformanceTasksReady(response: Response): Promise<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null> {
         const status = response.status;
         let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
         if (status === 200) {
             return response.text().then((_responseText) => {
                 let result200: any = null;
                 let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? KeywordsDataBingSearchVolumeTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
+                result200 = resultData200 ? KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
                 return result200;
             });
         } else if (status !== 200 && status !== 204) {
@@ -1471,7 +1434,7 @@ export class KeywordsDataApi {
                 return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             });
         }
-        return Promise.resolve<KeywordsDataBingSearchVolumeTasksReadyResponseInfo | null>(null as any);
+        return Promise.resolve<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null>(null as any);
     }
     bingSearchVolumeTaskGet(id: string): Promise<KeywordsDataBingSearchVolumeTaskGetResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/keywords_data/bing/search_volume/task_get/{id}";
@@ -1481,7 +1444,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1517,7 +1480,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1549,7 +1512,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1582,7 +1545,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1618,7 +1581,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1650,7 +1613,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1684,7 +1647,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1720,7 +1683,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1755,7 +1718,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1780,39 +1743,6 @@ export class KeywordsDataApi {
         }
         return Promise.resolve<KeywordsDataBingKeywordsForSiteTaskPostResponseInfo | null>(null as any);
     }
-    bingKeywordsForSiteTasksReady(): Promise<KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/keywords_data/bing/keywords_for_site/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processBingKeywordsForSiteTasksReady(_response);
-        });
-    }
-
-    protected processBingKeywordsForSiteTasksReady(response: Response): Promise<KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<KeywordsDataBingKeywordsForSiteTasksReadyResponseInfo | null>(null as any);
-    }
     bingKeywordsForSiteTaskGet(id: string): Promise<KeywordsDataBingKeywordsForSiteTaskGetResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/keywords_data/bing/keywords_for_site/task_get/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1821,7 +1751,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1857,7 +1787,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1892,7 +1822,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1917,39 +1847,6 @@ export class KeywordsDataApi {
         }
         return Promise.resolve<KeywordsDataBingKeywordsForKeywordsTaskPostResponseInfo | null>(null as any);
     }
-    bingKeywordsForKeywordsTasksReady(): Promise<KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/keywords_data/bing/keywords_for_keywords/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processBingKeywordsForKeywordsTasksReady(_response);
-        });
-    }
-
-    protected processBingKeywordsForKeywordsTasksReady(response: Response): Promise<KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<KeywordsDataBingKeywordsForKeywordsTasksReadyResponseInfo | null>(null as any);
-    }
     bingKeywordsForKeywordsTaskGet(id: string): Promise<KeywordsDataBingKeywordsForKeywordsTaskGetResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/keywords_data/bing/keywords_for_keywords/task_get/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1958,7 +1855,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1994,7 +1891,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2026,7 +1923,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2062,7 +1959,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2087,39 +1984,6 @@ export class KeywordsDataApi {
         }
         return Promise.resolve<KeywordsDataBingKeywordPerformanceTaskPostResponseInfo | null>(null as any);
     }
-    bingKeywordPerformanceTasksReady(): Promise<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/keywords_data/bing/keyword_performance/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processBingKeywordPerformanceTasksReady(_response);
-        });
-    }
-
-    protected processBingKeywordPerformanceTasksReady(response: Response): Promise<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<KeywordsDataBingKeywordPerformanceTasksReadyResponseInfo | null>(null as any);
-    }
     bingKeywordPerformanceTaskGet(id: string): Promise<KeywordsDataBingKeywordPerformanceTaskGetResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/keywords_data/bing/keyword_performance/task_get/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -2128,7 +1992,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2164,7 +2028,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2196,7 +2060,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2232,7 +2096,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2264,7 +2128,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2298,7 +2162,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2334,7 +2198,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2366,7 +2230,7 @@ export class KeywordsDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2402,7 +2266,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2437,7 +2301,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2472,7 +2336,7 @@ export class KeywordsDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {

@@ -1,18 +1,18 @@
 export interface IAiOptimizationLlmMentionsTimeseriesNewLostLiveItem   {
         
-        /** *date timestamp*  date format: `'yyyy-mm-dd'` */
+        /** date timestamp date format: 'yyyy-mm-dd' */
         date?: string | undefined
         
-        /** *new LLM mentions* indicates the LLM responses that contain the target at the `date_to` timestamp, did not contain it at the `date_from` timestamp */
+        /** new LLM mentionsindicates the LLM responses that contain the target at the date_to timestamp, did not contain it at the date_from timestamp */
         new_mentions?: number | undefined
         
-        /** *lost LLM mentions* indicates the LLM responses that contained the specified target at the `date_from` timestamp, do not contain it at the `date_to` timestamp */
+        /** lost LLM mentionsindicates the LLM responses that contained the specified target at the date_from timestamp, do not contain it at the date_to timestamp */
         lost_mentions?: number | undefined
         
-        /** *ai_search_volume increment* indicates the increase of `ai_search_volume` values between the current timestamp and the previous one learn more about this metric [here](https://dataforseo.com/help-center/how-ai-search-volume-metrics-work-in-the-llm-mentions-timeseries-endpoints) */
+        /** ai_search_volume incrementindicates the increase of ai_search_volume values between the current timestamp and the previous onelearn more about this metric here */
         new_ai_search_volume?: number | undefined
         
-        /** *ai_search_volume decrement* indicates the decrease of `ai_search_volume` values between the current timestamp and the previous one learn more about this metric [here](https://dataforseo.com/help-center/how-ai-search-volume-metrics-work-in-the-llm-mentions-timeseries-endpoints) */
+        /** ai_search_volume decrementindicates the decrease of ai_search_volume values between the current timestamp and the previous onelearn more about this metric here */
         lost_ai_search_volume?: number | undefined
 
     [key: string]: any;
@@ -22,27 +22,27 @@ export interface IAiOptimizationLlmMentionsTimeseriesNewLostLiveItem   {
 export class AiOptimizationLlmMentionsTimeseriesNewLostLiveItem  implements IAiOptimizationLlmMentionsTimeseriesNewLostLiveItem {
 
     
-    /** *date timestamp*  date format: `'yyyy-mm-dd'` */
+    /** date timestamp date format: 'yyyy-mm-dd' */
 
     date?: string | undefined;
 
     
-    /** *new LLM mentions* indicates the LLM responses that contain the target at the `date_to` timestamp, did not contain it at the `date_from` timestamp */
+    /** new LLM mentionsindicates the LLM responses that contain the target at the date_to timestamp, did not contain it at the date_from timestamp */
 
     new_mentions?: number | undefined;
 
     
-    /** *lost LLM mentions* indicates the LLM responses that contained the specified target at the `date_from` timestamp, do not contain it at the `date_to` timestamp */
+    /** lost LLM mentionsindicates the LLM responses that contained the specified target at the date_from timestamp, do not contain it at the date_to timestamp */
 
     lost_mentions?: number | undefined;
 
     
-    /** *ai_search_volume increment* indicates the increase of `ai_search_volume` values between the current timestamp and the previous one learn more about this metric [here](https://dataforseo.com/help-center/how-ai-search-volume-metrics-work-in-the-llm-mentions-timeseries-endpoints) */
+    /** ai_search_volume incrementindicates the increase of ai_search_volume values between the current timestamp and the previous onelearn more about this metric here */
 
     new_ai_search_volume?: number | undefined;
 
     
-    /** *ai_search_volume decrement* indicates the decrease of `ai_search_volume` values between the current timestamp and the previous one learn more about this metric [here](https://dataforseo.com/help-center/how-ai-search-volume-metrics-work-in-the-llm-mentions-timeseries-endpoints) */
+    /** ai_search_volume decrementindicates the decrease of ai_search_volume values between the current timestamp and the previous onelearn more about this metric here */
 
     lost_ai_search_volume?: number | undefined;
 

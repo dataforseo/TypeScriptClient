@@ -86,8 +86,8 @@ All URIs are relative to *https://api.dataforseo.com*
  });
 
  let task = new BusinessDataIdListRequestInfo();
- task.datetime_from = "2026-11-19 16:25:20 +00:00";
- task.datetime_to = "2026-11-21 16:25:20 +00:00";
+ task.datetime_from = "2026-12-13 08:49:39 +00:00";
+ task.datetime_to = "2026-12-15 08:49:39 +00:00";
  task.limit = 10;
  task.offset = 0;
  task.sort = "desc";
@@ -1157,8 +1157,8 @@ This endpoint does not need any parameter.
  task.language_code = "en";
  task.location_name = "New York,New York,United States";
  task.keyword = "cheap hotel";
- task.check_in = "2026-12-22";
- task.check_out = "2026-12-23";
+ task.check_in = "2027-01-16";
+ task.check_out = "2027-01-17";
  task.currency = "USD";
  task.adults = 2;
  task.children = [
@@ -1340,8 +1340,8 @@ This endpoint does not need any parameter.
  task.language_code = "en";
  task.location_name = "New York,New York,United States";
  task.keyword = "cheap hotel";
- task.check_in = "2026-12-22";
- task.check_out = "2026-12-23";
+ task.check_in = "2027-01-16";
+ task.check_out = "2027-01-17";
  task.currency = "USD";
  task.adults = 2;
  task.children = [

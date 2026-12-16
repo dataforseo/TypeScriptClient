@@ -35,7 +35,7 @@ export interface IMerchantAmazonProductsLiveAdvancedResultInfo   {
         se_results_count?: number | undefined
         
         /** *amazon product departments and subcategories* */
-        categories?: any | undefined
+        categories?: string[] | undefined
         
         /** *the number of results returned in the **`items`** array* */
         items_count?: number | undefined
@@ -102,7 +102,7 @@ export class MerchantAmazonProductsLiveAdvancedResultInfo  implements IMerchantA
     
     /** *amazon product departments and subcategories* */
 
-    categories?: any | undefined;
+    categories?: string[] | undefined;
 
     
     /** *the number of results returned in the **`items`** array* */

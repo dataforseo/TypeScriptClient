@@ -24,6 +24,9 @@ export interface ISerpGoogleAiModeLiveHtmlRequestInfo   {
         /** *device operating system* optional field if you specify `desktop` in the `device` field, choose from the following values: `windows`, `macos` default value: `windows` if you specify `mobile` in the `device` field, choose from the following values: `android`, `ios` default value: `android` */
         os?: string | undefined
         
+        /** *return expanded citation bar in HTML results* optional field when enabled, the endpoint will return HTML data from the expanded citation bar; default value: `false` */
+        expand_citations?: boolean | undefined
+        
         /** *user-defined task identifier* optional field *the character limit is 255* you can use this parameter to identify the task and match it with the result you will find the specified `tag` value in the `data` object of the response */
         tag?: string | undefined
 
@@ -74,6 +77,11 @@ export class SerpGoogleAiModeLiveHtmlRequestInfo  implements ISerpGoogleAiModeLi
     os?: string | undefined;
 
     
+    /** *return expanded citation bar in HTML results* optional field when enabled, the endpoint will return HTML data from the expanded citation bar; default value: `false` */
+
+    expand_citations?: boolean | undefined;
+
+    
     /** *user-defined task identifier* optional field *the character limit is 255* you can use this parameter to identify the task and match it with the result you will find the specified `tag` value in the `data` object of the response */
 
     tag?: string | undefined;
@@ -106,6 +114,7 @@ export class SerpGoogleAiModeLiveHtmlRequestInfo  implements ISerpGoogleAiModeLi
             this.language_code = data["language_code"];
             this.device = data["device"];
             this.os = data["os"];
+            this.expand_citations = data["expand_citations"];
             this.tag = data["tag"];
         }
     }
@@ -132,6 +141,7 @@ export class SerpGoogleAiModeLiveHtmlRequestInfo  implements ISerpGoogleAiModeLi
         data["language_code"] = this.language_code;
         data["device"] = this.device;
         data["os"] = this.os;
+        data["expand_citations"] = this.expand_citations;
         data["tag"] = this.tag;
         return data;
     }

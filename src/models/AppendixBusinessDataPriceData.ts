@@ -20,9 +20,9 @@ export interface IAppendixBusinessDataPriceData   {
         
         locations?: AppendixTaskKeywordsDataPriceDataInfo | undefined
         
-        tripadvisor?: AppendixTrBusinessDataPriceDataInfo | undefined
-        
         trustpilot?: AppendixTrBusinessDataPriceDataInfo | undefined
+        
+        tripadvisor?: AppendixTrBusinessDataPriceDataInfo | undefined
         
         tasks_ready?: AppendixTaskKeywordsDataPriceDataInfo | undefined
 
@@ -46,9 +46,9 @@ export class AppendixBusinessDataPriceData  implements IAppendixBusinessDataPric
 
     locations?: AppendixTaskKeywordsDataPriceDataInfo | undefined;
 
-    tripadvisor?: AppendixTrBusinessDataPriceDataInfo | undefined;
-
     trustpilot?: AppendixTrBusinessDataPriceDataInfo | undefined;
+
+    tripadvisor?: AppendixTrBusinessDataPriceDataInfo | undefined;
 
     tasks_ready?: AppendixTaskKeywordsDataPriceDataInfo | undefined;
 
@@ -79,8 +79,8 @@ export class AppendixBusinessDataPriceData  implements IAppendixBusinessDataPric
             this.id_list = data["id_list"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["id_list"]) : <any>undefined;
             this.languages = data["languages"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["languages"]) : <any>undefined;
             this.locations = data["locations"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["locations"]) : <any>undefined;
-            this.tripadvisor = data["tripadvisor"] ? AppendixTrBusinessDataPriceDataInfo.fromJS(data["tripadvisor"]) : <any>undefined;
             this.trustpilot = data["trustpilot"] ? AppendixTrBusinessDataPriceDataInfo.fromJS(data["trustpilot"]) : <any>undefined;
+            this.tripadvisor = data["tripadvisor"] ? AppendixTrBusinessDataPriceDataInfo.fromJS(data["tripadvisor"]) : <any>undefined;
             this.tasks_ready = data["tasks_ready"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["tasks_ready"]) : <any>undefined;
         }
     }
@@ -106,8 +106,8 @@ export class AppendixBusinessDataPriceData  implements IAppendixBusinessDataPric
         data["id_list"] = this.id_list ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.id_list)?.toJSON() : <any>undefined;
         data["languages"] = this.languages ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.languages)?.toJSON() : <any>undefined;
         data["locations"] = this.locations ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.locations)?.toJSON() : <any>undefined;
-        data["tripadvisor"] = this.tripadvisor ? AppendixTrBusinessDataPriceDataInfo.fromJS(this.tripadvisor)?.toJSON() : <any>undefined;
         data["trustpilot"] = this.trustpilot ? AppendixTrBusinessDataPriceDataInfo.fromJS(this.trustpilot)?.toJSON() : <any>undefined;
+        data["tripadvisor"] = this.tripadvisor ? AppendixTrBusinessDataPriceDataInfo.fromJS(this.tripadvisor)?.toJSON() : <any>undefined;
         data["tasks_ready"] = this.tasks_ready ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.tasks_ready)?.toJSON() : <any>undefined;
         return data;
     }

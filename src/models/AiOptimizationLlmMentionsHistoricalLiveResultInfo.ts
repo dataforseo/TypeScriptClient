@@ -3,10 +3,10 @@ import { AiOptimizationLlmMentionsHistoricalLiveItem, IAiOptimizationLlmMentions
 
 export interface IAiOptimizationLlmMentionsHistoricalLiveResultInfo   {
         
-        /** *the number of resuts returned in the `items` array* */
+        /** the number of resuts returned in the items array */
         items_count?: number | undefined
         
-        /** *array of historical mention metrics* contains objects with historical mention metrics for the specified target each object contains aggregated mentions metrics for one calendar month */
+        /** array of historical mention metricscontains objects with historical mention metrics for the specified targeteach object contains aggregated mentions metrics for one calendar month */
         items?: AiOptimizationLlmMentionsHistoricalLiveItem[] | undefined
 
     [key: string]: any;
@@ -16,12 +16,12 @@ export interface IAiOptimizationLlmMentionsHistoricalLiveResultInfo   {
 export class AiOptimizationLlmMentionsHistoricalLiveResultInfo  implements IAiOptimizationLlmMentionsHistoricalLiveResultInfo {
 
     
-    /** *the number of resuts returned in the `items` array* */
+    /** the number of resuts returned in the items array */
 
     items_count?: number | undefined;
 
     
-    /** *array of historical mention metrics* contains objects with historical mention metrics for the specified target each object contains aggregated mentions metrics for one calendar month */
+    /** array of historical mention metricscontains objects with historical mention metrics for the specified targeteach object contains aggregated mentions metrics for one calendar month */
 
     items?: AiOptimizationLlmMentionsHistoricalLiveItem[] | undefined;
 

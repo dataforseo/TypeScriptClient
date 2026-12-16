@@ -117,3 +117,4 @@ All methods of `AppendixApi`. Request and response model names are derived from 
 | `errors` | GET | `/v3/appendix/errors` |
 | `webhookResend` | POST | `/v3/appendix/webhook_resend` |
 | `appendixStatus` | GET | `/v3/appendix/status` |
+| `gotoUrlConverter` | POST | `/v3/appendix/goto_url_converter` |

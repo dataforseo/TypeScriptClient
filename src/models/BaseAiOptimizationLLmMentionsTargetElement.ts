@@ -66,6 +66,12 @@ export class BaseAiOptimizationLLmMentionsTargetElement  implements IBaseAiOptim
             result.init(data);
             return result;
         }
+        if (data["type"] === "url") {
+
+            let result = new AiOptimizationLLmMentionsUrlElement();
+            result.init(data);
+            return result;
+        }
 
         let result = new BaseAiOptimizationLLmMentionsTargetElement();
         result.init(data);
@@ -213,6 +219,73 @@ export class AiOptimizationLLmMentionsKeywordElement  extends BaseAiOptimization
         
         data["keyword"] = this.keyword;
         data["match_type"] = this.match_type;
+        return data;
+    }
+}
+
+ 
+export interface IAiOptimizationLLmMentionsUrlElement  extends IBaseAiOptimizationLLmMentionsTargetElement    {
+        
+        /** indicates if the subpaths of the target url will be included in the search optional field if set to true, all pages whose path starts with the target url path will be included in the search; default value: false */
+        include_subpaths?: boolean | undefined
+        
+        /** target domain required field if you don’t specify keyword a domain should be specified without https:// and www. */
+        url?: string | undefined
+
+    [key: string]: any;
+
+    }
+
+export class AiOptimizationLLmMentionsUrlElement  extends BaseAiOptimizationLLmMentionsTargetElement   implements IAiOptimizationLLmMentionsUrlElement {
+
+    
+    /** indicates if the subpaths of the target url will be included in the search optional field if set to true, all pages whose path starts with the target url path will be included in the search; default value: false */
+
+    include_subpaths?: boolean | undefined;
+
+    
+    /** target domain required field if you don’t specify keyword a domain should be specified without https:// and www. */
+
+    url?: string | undefined;
+
+    [key: string]: any;
+
+
+    constructor(data?: IAiOptimizationLLmMentionsUrlElement) {
+    super(data);
+
+    }
+
+    init(data?: any) {
+        super.init(data);
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    this[property] = data[property];
+            }
+            this.include_subpaths = data["include_subpaths"];
+            this.url = data["url"];
+        }
+    }
+
+    static fromJS(data: any): AiOptimizationLLmMentionsUrlElement {
+        data = typeof data === 'object' ? data : {};
+
+
+        let result = new AiOptimizationLLmMentionsUrlElement();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+
+         
+        super.toJSON(data);
+        
+        
+        data["include_subpaths"] = this.include_subpaths;
+        data["url"] = this.url;
         return data;
     }
 }

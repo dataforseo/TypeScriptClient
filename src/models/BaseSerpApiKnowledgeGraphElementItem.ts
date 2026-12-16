@@ -1084,10 +1084,10 @@ export interface ISerpApiKnowledgeGraphHotelsBookingItemElementItem  extends IBa
         /** *title of a given link element* */
         title?: string | undefined
         
-        /** *starting date of stay* in the format “year-month-date” example: 2019-11-15 */
+        /** *starting date of stay* in the format 'year-month-date' example: 2019-11-15 */
         date_from?: string | undefined
         
-        /** *ending date of stay* in the format “year-month-date” example: 2019-11-17 */
+        /** *ending date of stay* in the format 'year-month-date' example: 2019-11-17 */
         date_to?: string | undefined
         
         /** *google defined data attribute ID* example: `kc:/local:hotel booking` */
@@ -1118,12 +1118,12 @@ export class SerpApiKnowledgeGraphHotelsBookingItemElementItem  extends BaseSerp
     title?: string | undefined;
 
     
-    /** *starting date of stay* in the format “year-month-date” example: 2019-11-15 */
+    /** *starting date of stay* in the format 'year-month-date' example: 2019-11-15 */
 
     date_from?: string | undefined;
 
     
-    /** *ending date of stay* in the format “year-month-date” example: 2019-11-17 */
+    /** *ending date of stay* in the format 'year-month-date' example: 2019-11-17 */
 
     date_to?: string | undefined;
 

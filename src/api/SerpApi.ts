@@ -23,6 +23,18 @@ import { SerpGoogleOrganicLiveAdvancedRequestInfo } from "./../models/SerpGoogle
 import { SerpGoogleOrganicLiveAdvancedResponseInfo } from "./../models/SerpGoogleOrganicLiveAdvancedResponseInfo";
 import { SerpGoogleOrganicLiveHtmlRequestInfo } from "./../models/SerpGoogleOrganicLiveHtmlRequestInfo";
 import { SerpGoogleOrganicLiveHtmlResponseInfo } from "./../models/SerpGoogleOrganicLiveHtmlResponseInfo";
+import { SerpGoogleWebModeTaskPostRequestInfo } from "./../models/SerpGoogleWebModeTaskPostRequestInfo";
+import { SerpGoogleWebModeTaskPostResponseInfo } from "./../models/SerpGoogleWebModeTaskPostResponseInfo";
+import { SerpGoogleWebModeTasksReadyResponseInfo } from "./../models/SerpGoogleWebModeTasksReadyResponseInfo";
+import { SerpGoogleWebModeTaskGetAdvancedResponseInfo } from "./../models/SerpGoogleWebModeTaskGetAdvancedResponseInfo";
+import { SerpGoogleWebModeTaskGetRegularResponseInfo } from "./../models/SerpGoogleWebModeTaskGetRegularResponseInfo";
+import { SerpGoogleWebModeTaskGetHtmlResponseInfo } from "./../models/SerpGoogleWebModeTaskGetHtmlResponseInfo";
+import { SerpGoogleWebModeLiveAdvancedRequestInfo } from "./../models/SerpGoogleWebModeLiveAdvancedRequestInfo";
+import { SerpGoogleWebModeLiveAdvancedResponseInfo } from "./../models/SerpGoogleWebModeLiveAdvancedResponseInfo";
+import { SerpGoogleWebModeLiveRegularRequestInfo } from "./../models/SerpGoogleWebModeLiveRegularRequestInfo";
+import { SerpGoogleWebModeLiveRegularResponseInfo } from "./../models/SerpGoogleWebModeLiveRegularResponseInfo";
+import { SerpGoogleWebModeLiveHtmlRequestInfo } from "./../models/SerpGoogleWebModeLiveHtmlRequestInfo";
+import { SerpGoogleWebModeLiveHtmlResponseInfo } from "./../models/SerpGoogleWebModeLiveHtmlResponseInfo";
 import { SerpGoogleAiModeLanguagesResponseInfo } from "./../models/SerpGoogleAiModeLanguagesResponseInfo";
 import { SerpGoogleAiModeTaskPostRequestInfo } from "./../models/SerpGoogleAiModeTaskPostRequestInfo";
 import { SerpGoogleAiModeTaskPostResponseInfo } from "./../models/SerpGoogleAiModeTaskPostResponseInfo";
@@ -257,7 +269,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -292,7 +304,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -327,7 +339,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -362,7 +374,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -394,7 +406,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -428,7 +440,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -461,7 +473,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -497,7 +509,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -529,7 +541,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -562,7 +574,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -595,7 +607,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -631,7 +643,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -667,7 +679,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -701,7 +713,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -737,7 +749,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -772,7 +784,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -807,7 +819,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -832,6 +844,285 @@ export class SerpApi {
         }
         return Promise.resolve<SerpGoogleOrganicLiveHtmlResponseInfo | null>(null as any);
     }
+    googleWebModeTaskPost(body: SerpGoogleWebModeTaskPostRequestInfo[]): Promise<SerpGoogleWebModeTaskPostResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/task_post";
+        url_ = url_.replace(/[?&]$/, "");
+        const content_ = JSON.stringify(body);
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeTaskPost(_response);
+        });
+    }
+
+    protected processGoogleWebModeTaskPost(response: Response): Promise<SerpGoogleWebModeTaskPostResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeTaskPostResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeTaskPostResponseInfo | null>(null as any);
+    }
+    googleWebModeTasksReady(): Promise<SerpGoogleWebModeTasksReadyResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/tasks_ready";
+        url_ = url_.replace(/[?&]$/, "");
+        let options_: RequestInit = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeTasksReady(_response);
+        });
+    }
+
+    protected processGoogleWebModeTasksReady(response: Response): Promise<SerpGoogleWebModeTasksReadyResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeTasksReadyResponseInfo | null>(null as any);
+    }
+    googleWebModeTaskGetAdvanced(id: string, resolveGotoUrls?: boolean | null): Promise<SerpGoogleWebModeTaskGetAdvancedResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/task_get/advanced/{id}?";
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        if (resolveGotoUrls !== undefined && resolveGotoUrls !== null)
+            url_ += "resolve_goto_urls=" + encodeURIComponent("" + resolveGotoUrls) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+        let options_: RequestInit = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeTaskGetAdvanced(_response);
+        });
+    }
+
+    protected processGoogleWebModeTaskGetAdvanced(response: Response): Promise<SerpGoogleWebModeTaskGetAdvancedResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeTaskGetAdvancedResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeTaskGetAdvancedResponseInfo | null>(null as any);
+    }
+    googleWebModeTaskGetRegular(id: string, resolveGotoUrls?: boolean | null): Promise<SerpGoogleWebModeTaskGetRegularResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/task_get/regular/{id}?";
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        if (resolveGotoUrls !== undefined && resolveGotoUrls !== null)
+            url_ += "resolve_goto_urls=" + encodeURIComponent("" + resolveGotoUrls) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+        let options_: RequestInit = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeTaskGetRegular(_response);
+        });
+    }
+
+    protected processGoogleWebModeTaskGetRegular(response: Response): Promise<SerpGoogleWebModeTaskGetRegularResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeTaskGetRegularResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeTaskGetRegularResponseInfo | null>(null as any);
+    }
+    googleWebModeTaskGetHtml(id: string): Promise<SerpGoogleWebModeTaskGetHtmlResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/task_get/html/{id}";
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+        let options_: RequestInit = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeTaskGetHtml(_response);
+        });
+    }
+
+    protected processGoogleWebModeTaskGetHtml(response: Response): Promise<SerpGoogleWebModeTaskGetHtmlResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeTaskGetHtmlResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeTaskGetHtmlResponseInfo | null>(null as any);
+    }
+    googleWebModeLiveAdvanced(body: SerpGoogleWebModeLiveAdvancedRequestInfo[]): Promise<SerpGoogleWebModeLiveAdvancedResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/live/advanced";
+        url_ = url_.replace(/[?&]$/, "");
+        const content_ = JSON.stringify(body);
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeLiveAdvanced(_response);
+        });
+    }
+
+    protected processGoogleWebModeLiveAdvanced(response: Response): Promise<SerpGoogleWebModeLiveAdvancedResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeLiveAdvancedResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeLiveAdvancedResponseInfo | null>(null as any);
+    }
+    googleWebModeLiveRegular(body: SerpGoogleWebModeLiveRegularRequestInfo[]): Promise<SerpGoogleWebModeLiveRegularResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/live/regular";
+        url_ = url_.replace(/[?&]$/, "");
+        const content_ = JSON.stringify(body);
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeLiveRegular(_response);
+        });
+    }
+
+    protected processGoogleWebModeLiveRegular(response: Response): Promise<SerpGoogleWebModeLiveRegularResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeLiveRegularResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeLiveRegularResponseInfo | null>(null as any);
+    }
+    googleWebModeLiveHtml(body: SerpGoogleWebModeLiveHtmlRequestInfo[]): Promise<SerpGoogleWebModeLiveHtmlResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/serp/google/web_mode/live/html";
+        url_ = url_.replace(/[?&]$/, "");
+        const content_ = JSON.stringify(body);
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGoogleWebModeLiveHtml(_response);
+        });
+    }
+
+    protected processGoogleWebModeLiveHtml(response: Response): Promise<SerpGoogleWebModeLiveHtmlResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? SerpGoogleWebModeLiveHtmlResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<SerpGoogleWebModeLiveHtmlResponseInfo | null>(null as any);
+    }
     googleAiModeLanguages(): Promise<SerpGoogleAiModeLanguagesResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/serp/google/ai_mode/languages";
         url_ = url_.replace(/[?&]$/, "");
@@ -839,7 +1130,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -875,7 +1166,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -907,7 +1198,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -940,7 +1231,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -974,7 +1265,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1008,7 +1299,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1044,7 +1335,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1079,7 +1370,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1114,7 +1405,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1146,7 +1437,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1179,7 +1470,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1213,7 +1504,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1249,7 +1540,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1284,7 +1575,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1316,7 +1607,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1349,7 +1640,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1385,7 +1676,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1419,7 +1710,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1455,7 +1746,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1490,7 +1781,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1525,7 +1816,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1557,7 +1848,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1590,7 +1881,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1626,7 +1917,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1660,7 +1951,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1696,7 +1987,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1731,7 +2022,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1766,7 +2057,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1798,7 +2089,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1831,7 +2122,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1865,7 +2156,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1899,7 +2190,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1935,7 +2226,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1970,7 +2261,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2005,7 +2296,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2037,7 +2328,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2070,7 +2361,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2106,7 +2397,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2142,7 +2433,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2174,7 +2465,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2207,7 +2498,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2241,7 +2532,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2275,7 +2566,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2311,7 +2602,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2343,7 +2634,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2376,7 +2667,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2410,7 +2701,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2446,7 +2737,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2481,7 +2772,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2513,7 +2804,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2546,7 +2837,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2580,7 +2871,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2616,7 +2907,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2651,7 +2942,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2683,7 +2974,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2716,7 +3007,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2750,7 +3041,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2786,7 +3077,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2818,7 +3109,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2854,7 +3145,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -2886,7 +3177,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2920,7 +3211,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2953,7 +3244,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -2989,7 +3280,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3021,7 +3312,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3055,7 +3346,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3088,7 +3379,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3122,7 +3413,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3155,7 +3446,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3191,7 +3482,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3223,7 +3514,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3256,7 +3547,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3290,7 +3581,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3324,7 +3615,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3358,7 +3649,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3394,7 +3685,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3429,7 +3720,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3464,7 +3755,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3496,7 +3787,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3530,7 +3821,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3563,7 +3854,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3599,7 +3890,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3631,7 +3922,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3664,7 +3955,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3698,7 +3989,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3734,7 +4025,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3769,7 +4060,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3801,7 +4092,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3835,7 +4126,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3871,7 +4162,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3906,7 +4197,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -3938,7 +4229,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -3971,7 +4262,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4005,7 +4296,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4041,7 +4332,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4076,7 +4367,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4108,7 +4399,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4141,7 +4432,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4175,7 +4466,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4211,7 +4502,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4243,7 +4534,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4277,7 +4568,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4310,7 +4601,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4346,7 +4637,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4378,7 +4669,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4411,7 +4702,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4445,7 +4736,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4479,7 +4770,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4513,7 +4804,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4549,7 +4840,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4584,7 +4875,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4619,7 +4910,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4651,7 +4942,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4685,7 +4976,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4718,7 +5009,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4754,7 +5045,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4786,7 +5077,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4819,7 +5110,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4853,7 +5144,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4887,7 +5178,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4921,7 +5212,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -4957,7 +5248,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -4989,7 +5280,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5022,7 +5313,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5056,7 +5347,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5090,7 +5381,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5124,7 +5415,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5157,7 +5448,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5191,7 +5482,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5224,7 +5515,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5260,7 +5551,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5292,7 +5583,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5325,7 +5616,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5359,7 +5650,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5393,7 +5684,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5427,7 +5718,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5463,7 +5754,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5495,7 +5786,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5529,7 +5820,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5563,7 +5854,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5599,7 +5890,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5634,7 +5925,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5669,7 +5960,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5701,7 +5992,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5735,7 +6026,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5769,7 +6060,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5805,7 +6096,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5840,7 +6131,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5875,7 +6166,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -5907,7 +6198,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5941,7 +6232,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -5975,7 +6266,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -6011,7 +6302,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -6046,7 +6337,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -6081,7 +6372,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -6113,7 +6404,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -6147,7 +6438,7 @@ export class SerpApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -6183,7 +6474,7 @@ export class SerpApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {

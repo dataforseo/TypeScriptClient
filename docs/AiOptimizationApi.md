@@ -2443,6 +2443,10 @@ This endpoint does not need any parameter.
        "answer",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.platform = "google";
  task.filters = [
@@ -2527,6 +2531,10 @@ This endpoint does not need any parameter.
      search_scope: [
        "answer",
      ],
+   }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
    }),
  ];
  task.initial_dataset_filters = [
@@ -2714,6 +2722,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.links_scope = "sources";
  task.initial_dataset_filters = [
@@ -2798,6 +2810,10 @@ This endpoint does not need any parameter.
      search_scope: [
        "question",
      ],
+   }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
    }),
  ];
  task.links_scope = "sources";
@@ -2884,6 +2900,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.initial_dataset_filters = [
    [
@@ -2968,6 +2988,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.initial_dataset_filters = [
    [
@@ -3048,6 +3072,10 @@ This endpoint does not need any parameter.
      search_scope: [
        "answer",
      ],
+   }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
    }),
  ];
  task.initial_dataset_filters = [
@@ -3131,6 +3159,10 @@ This endpoint does not need any parameter.
      search_scope: [
        "question",
      ],
+   }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
    }),
  ];
  task.links_scope = "sources";
@@ -3217,6 +3249,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.links_scope = "sources";
  task.initial_dataset_filters = [
@@ -3302,6 +3338,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.initial_dataset_filters = [
    [
@@ -3386,6 +3426,10 @@ This endpoint does not need any parameter.
        "question",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.initial_dataset_filters = [
    [
@@ -3467,6 +3511,10 @@ This endpoint does not need any parameter.
        "answer",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  let response = await api.llmMentionsHistoricalLive([task]);
 ```
@@ -3538,10 +3586,14 @@ This endpoint does not need any parameter.
        "answer",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.platform = "google";
- task.date_from = "2026-08-22";
- task.date_to = "2026-10-22";
+ task.date_from = "2026-09-16";
+ task.date_to = "2026-11-16";
  task.group_range = "month";
  let response = await api.llmMentionsTimeseriesDeltaLive([task]);
 ```
@@ -3613,10 +3665,14 @@ This endpoint does not need any parameter.
        "answer",
      ],
    }),
+   new AiOptimizationLLmMentionsUrlElement({
+     url: "https://example.com/2022/",
+     search_filter: "exclude",
+   }),
  ];
  task.platform = "google";
- task.date_from = "2026-08-22";
- task.date_to = "2026-10-22";
+ task.date_from = "2026-09-16";
+ task.date_to = "2026-11-16";
  task.group_range = "month";
  let response = await api.llmMentionsTimeseriesNewLostLive([task]);
 ```

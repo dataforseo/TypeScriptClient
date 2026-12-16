@@ -1,3 +1,4 @@
+import { CrawlStatusInfo, ICrawlStatusInfo } from "./CrawlStatusInfo";
 import { OnPageHtmlResourceItem, IOnPageHtmlResourceItem } from "./BaseOnPageResourceItem";
 
 
@@ -7,7 +8,7 @@ export interface IOnPageInstantPagesResultInfo   {
         crawl_progress?: string | undefined
         
         /** details of the crawling sessionin this case the value will be null */
-        crawl_status?: any | undefined
+        crawl_status?: CrawlStatusInfo | undefined
         
         /** crawler ip addressdisplays the IP address used by the crawler to initiate the current crawling sessionyou can find the full list of IPs used by our crawler in the Overview section */
         crawl_gateway_address?: string | undefined
@@ -32,7 +33,7 @@ export class OnPageInstantPagesResultInfo  implements IOnPageInstantPagesResultI
     
     /** details of the crawling sessionin this case the value will be null */
 
-    crawl_status?: any | undefined;
+    crawl_status?: CrawlStatusInfo | undefined;
 
     
     /** crawler ip addressdisplays the IP address used by the crawler to initiate the current crawling sessionyou can find the full list of IPs used by our crawler in the Overview section */
@@ -70,7 +71,7 @@ export class OnPageInstantPagesResultInfo  implements IOnPageInstantPagesResultI
                     this[property] = data[property];
             }
             this.crawl_progress = data["crawl_progress"];
-            this.crawl_status = data["crawl_status"];
+            this.crawl_status = data["crawl_status"] ? CrawlStatusInfo.fromJS(data["crawl_status"]) : <any>undefined;
             this.crawl_gateway_address = data["crawl_gateway_address"];
             this.items_count = data["items_count"];
             if (Array.isArray(data["items"])) {
@@ -97,7 +98,7 @@ export class OnPageInstantPagesResultInfo  implements IOnPageInstantPagesResultI
         
         
         data["crawl_progress"] = this.crawl_progress;
-        data["crawl_status"] = this.crawl_status;
+        data["crawl_status"] = this.crawl_status ? CrawlStatusInfo.fromJS(this.crawl_status)?.toJSON() : <any>undefined;
         data["crawl_gateway_address"] = this.crawl_gateway_address;
         data["items_count"] = this.items_count;
         data["items"] = null;

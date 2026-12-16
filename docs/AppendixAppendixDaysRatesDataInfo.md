@@ -6,3 +6,4 @@
 |------------ | ------------- | ------------- | -------------|
 **user_data** | **number** |  |[optional]|
 **errors** | **number** |  |[optional]|
+**goto_url_converter** | **number** |  |[optional]|

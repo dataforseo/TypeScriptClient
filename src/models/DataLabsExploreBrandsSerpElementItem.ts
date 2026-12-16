@@ -1,0 +1,86 @@
+import { ExploreBrandsElement, IExploreBrandsElement } from "./ExploreBrandsElement";
+
+/** @deprecated */
+
+export interface IDataLabsExploreBrandsSerpElementItem   {
+        
+        /** title of the result in SERP */
+        title?: string | undefined
+        
+        /** historical SERPs and related data found in the database */
+        items?: ExploreBrandsElement[] | undefined
+
+    [key: string]: any;
+
+    }
+
+/** @deprecated */
+export class DataLabsExploreBrandsSerpElementItem  implements IDataLabsExploreBrandsSerpElementItem {
+
+    
+    /** title of the result in SERP */
+
+    title?: string | undefined;
+
+    
+    /** historical SERPs and related data found in the database */
+
+    items?: ExploreBrandsElement[] | undefined;
+
+    [key: string]: any;
+
+
+    constructor(data?: IDataLabsExploreBrandsSerpElementItem) {
+
+    if (data) {
+        for (var property in data) {
+            if (data.hasOwnProperty(property))
+                (<any>this)[property] = (<any>data)[property];
+        }
+    }
+
+    }
+
+    init(data?: any) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    this[property] = data[property];
+            }
+            this.title = data["title"];
+            if (Array.isArray(data["items"])) {
+                this.items = [];
+                for (let item of data["items"]) {
+                    this.items.push(ExploreBrandsElement.fromJS(item));
+                }
+            }
+        }
+    }
+
+    static fromJS(data: any): DataLabsExploreBrandsSerpElementItem {
+        data = typeof data === 'object' ? data : {};
+
+
+        let result = new DataLabsExploreBrandsSerpElementItem();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+
+        
+        
+        data["title"] = this.title;
+        data["items"] = null;
+        if (Array.isArray(this.items)) {
+            data["items"] = [];
+            for (let item of this.items) {
+                if (item && typeof item.toJSON === "function") {
+                    data["items"].push(item?.toJSON());
+                }
+            }
+        }
+        return data;
+    }
+}

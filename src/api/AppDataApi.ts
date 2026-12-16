@@ -8,23 +8,20 @@ import { AppDataGoogleLocationsCountryResponseInfo } from "./../models/AppDataGo
 import { AppDataGoogleLanguagesResponseInfo } from "./../models/AppDataGoogleLanguagesResponseInfo";
 import { AppDataGoogleAppSearchesTaskPostRequestInfo } from "./../models/AppDataGoogleAppSearchesTaskPostRequestInfo";
 import { AppDataGoogleAppSearchesTaskPostResponseInfo } from "./../models/AppDataGoogleAppSearchesTaskPostResponseInfo";
-import { AppDataGoogleAppSearchesTasksReadyResponseInfo } from "./../models/AppDataGoogleAppSearchesTasksReadyResponseInfo";
+import { AppDataGoogleAppReviewsTasksReadyResponseInfo } from "./../models/AppDataGoogleAppReviewsTasksReadyResponseInfo";
 import { AppDataTasksReadyResponseInfo } from "./../models/AppDataTasksReadyResponseInfo";
 import { AppDataGoogleAppSearchesTaskGetAdvancedResponseInfo } from "./../models/AppDataGoogleAppSearchesTaskGetAdvancedResponseInfo";
 import { AppDataGoogleAppSearchesTaskGetHtmlResponseInfo } from "./../models/AppDataGoogleAppSearchesTaskGetHtmlResponseInfo";
 import { AppDataGoogleAppListTaskPostRequestInfo } from "./../models/AppDataGoogleAppListTaskPostRequestInfo";
 import { AppDataGoogleAppListTaskPostResponseInfo } from "./../models/AppDataGoogleAppListTaskPostResponseInfo";
-import { AppDataGoogleAppListTasksReadyResponseInfo } from "./../models/AppDataGoogleAppListTasksReadyResponseInfo";
 import { AppDataGoogleAppListTaskGetAdvancedResponseInfo } from "./../models/AppDataGoogleAppListTaskGetAdvancedResponseInfo";
 import { AppDataGoogleAppListTaskGetHtmlResponseInfo } from "./../models/AppDataGoogleAppListTaskGetHtmlResponseInfo";
 import { AppDataGoogleAppInfoTaskPostRequestInfo } from "./../models/AppDataGoogleAppInfoTaskPostRequestInfo";
 import { AppDataGoogleAppInfoTaskPostResponseInfo } from "./../models/AppDataGoogleAppInfoTaskPostResponseInfo";
-import { AppDataGoogleAppInfoTasksReadyResponseInfo } from "./../models/AppDataGoogleAppInfoTasksReadyResponseInfo";
 import { AppDataGoogleAppInfoTaskGetAdvancedResponseInfo } from "./../models/AppDataGoogleAppInfoTaskGetAdvancedResponseInfo";
 import { AppDataGoogleAppInfoTaskGetHtmlResponseInfo } from "./../models/AppDataGoogleAppInfoTaskGetHtmlResponseInfo";
 import { AppDataGoogleAppReviewsTaskPostRequestInfo } from "./../models/AppDataGoogleAppReviewsTaskPostRequestInfo";
 import { AppDataGoogleAppReviewsTaskPostResponseInfo } from "./../models/AppDataGoogleAppReviewsTaskPostResponseInfo";
-import { AppDataGoogleAppReviewsTasksReadyResponseInfo } from "./../models/AppDataGoogleAppReviewsTasksReadyResponseInfo";
 import { AppDataGoogleAppReviewsTaskGetAdvancedResponseInfo } from "./../models/AppDataGoogleAppReviewsTaskGetAdvancedResponseInfo";
 import { AppDataGoogleAppReviewsTaskGetHtmlResponseInfo } from "./../models/AppDataGoogleAppReviewsTaskGetHtmlResponseInfo";
 import { AppDataGoogleAppListingsCategoriesResponseInfo } from "./../models/AppDataGoogleAppListingsCategoriesResponseInfo";
@@ -35,19 +32,15 @@ import { AppDataAppleLocationsResponseInfo } from "./../models/AppDataAppleLocat
 import { AppDataAppleLanguagesResponseInfo } from "./../models/AppDataAppleLanguagesResponseInfo";
 import { AppDataAppleAppSearchesTaskPostRequestInfo } from "./../models/AppDataAppleAppSearchesTaskPostRequestInfo";
 import { AppDataAppleAppSearchesTaskPostResponseInfo } from "./../models/AppDataAppleAppSearchesTaskPostResponseInfo";
-import { AppDataAppleAppSearchesTasksReadyResponseInfo } from "./../models/AppDataAppleAppSearchesTasksReadyResponseInfo";
 import { AppDataAppleAppSearchesTaskGetAdvancedResponseInfo } from "./../models/AppDataAppleAppSearchesTaskGetAdvancedResponseInfo";
 import { AppDataAppleAppInfoTaskPostRequestInfo } from "./../models/AppDataAppleAppInfoTaskPostRequestInfo";
 import { AppDataAppleAppInfoTaskPostResponseInfo } from "./../models/AppDataAppleAppInfoTaskPostResponseInfo";
-import { AppDataAppleAppInfoTasksReadyResponseInfo } from "./../models/AppDataAppleAppInfoTasksReadyResponseInfo";
 import { AppDataAppleAppInfoTaskGetAdvancedResponseInfo } from "./../models/AppDataAppleAppInfoTaskGetAdvancedResponseInfo";
 import { AppDataAppleAppListTaskPostRequestInfo } from "./../models/AppDataAppleAppListTaskPostRequestInfo";
 import { AppDataAppleAppListTaskPostResponseInfo } from "./../models/AppDataAppleAppListTaskPostResponseInfo";
-import { AppDataAppleAppListTasksReadyResponseInfo } from "./../models/AppDataAppleAppListTasksReadyResponseInfo";
 import { AppDataAppleAppListTaskGetAdvancedResponseInfo } from "./../models/AppDataAppleAppListTaskGetAdvancedResponseInfo";
 import { AppDataAppleAppReviewsTaskPostRequestInfo } from "./../models/AppDataAppleAppReviewsTaskPostRequestInfo";
 import { AppDataAppleAppReviewsTaskPostResponseInfo } from "./../models/AppDataAppleAppReviewsTaskPostResponseInfo";
-import { AppDataAppleAppReviewsTasksReadyResponseInfo } from "./../models/AppDataAppleAppReviewsTasksReadyResponseInfo";
 import { AppDataAppleAppReviewsTaskGetAdvancedResponseInfo } from "./../models/AppDataAppleAppReviewsTaskGetAdvancedResponseInfo";
 import { AppDataAppleAppListingsCategoriesResponseInfo } from "./../models/AppDataAppleAppListingsCategoriesResponseInfo";
 import { AppDataAppleAppListingsSearchLiveRequestInfo } from "./../models/AppDataAppleAppListingsSearchLiveRequestInfo";
@@ -74,7 +67,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -109,7 +102,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -141,7 +134,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -174,7 +167,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -208,7 +201,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -241,7 +234,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -277,7 +270,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -302,30 +295,30 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataGoogleAppSearchesTaskPostResponseInfo | null>(null as any);
     }
-    googleAppSearchesTasksReady(): Promise<AppDataGoogleAppSearchesTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/google/app_searches/tasks_ready";
+    googleAppReviewsTasksReady(): Promise<AppDataGoogleAppReviewsTasksReadyResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/app_data/google/app_reviews/tasks_ready";
         url_ = url_.replace(/[?&]$/, "");
         let options_: RequestInit = {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
         return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processGoogleAppSearchesTasksReady(_response);
+            return this.processGoogleAppReviewsTasksReady(_response);
         });
     }
 
-    protected processGoogleAppSearchesTasksReady(response: Response): Promise<AppDataGoogleAppSearchesTasksReadyResponseInfo | null> {
+    protected processGoogleAppReviewsTasksReady(response: Response): Promise<AppDataGoogleAppReviewsTasksReadyResponseInfo | null> {
         const status = response.status;
         let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
         if (status === 200) {
             return response.text().then((_responseText) => {
                 let result200: any = null;
                 let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataGoogleAppSearchesTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
+                result200 = resultData200 ? AppDataGoogleAppReviewsTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
                 return result200;
             });
         } else if (status !== 200 && status !== 204) {
@@ -333,7 +326,7 @@ export class AppDataApi {
                 return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             });
         }
-        return Promise.resolve<AppDataGoogleAppSearchesTasksReadyResponseInfo | null>(null as any);
+        return Promise.resolve<AppDataGoogleAppReviewsTasksReadyResponseInfo | null>(null as any);
     }
     appDataTasksReady(): Promise<AppDataTasksReadyResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/tasks_ready";
@@ -342,7 +335,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -376,7 +369,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -410,7 +403,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -446,7 +439,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -471,39 +464,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataGoogleAppListTaskPostResponseInfo | null>(null as any);
     }
-    googleAppListTasksReady(): Promise<AppDataGoogleAppListTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/google/app_list/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processGoogleAppListTasksReady(_response);
-        });
-    }
-
-    protected processGoogleAppListTasksReady(response: Response): Promise<AppDataGoogleAppListTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataGoogleAppListTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataGoogleAppListTasksReadyResponseInfo | null>(null as any);
-    }
     googleAppListTaskGetAdvanced(id: string): Promise<AppDataGoogleAppListTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/google/app_list/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -512,7 +472,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -546,7 +506,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -582,7 +542,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -607,39 +567,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataGoogleAppInfoTaskPostResponseInfo | null>(null as any);
     }
-    googleAppInfoTasksReady(): Promise<AppDataGoogleAppInfoTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/google/app_info/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processGoogleAppInfoTasksReady(_response);
-        });
-    }
-
-    protected processGoogleAppInfoTasksReady(response: Response): Promise<AppDataGoogleAppInfoTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataGoogleAppInfoTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataGoogleAppInfoTasksReadyResponseInfo | null>(null as any);
-    }
     googleAppInfoTaskGetAdvanced(id: string): Promise<AppDataGoogleAppInfoTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/google/app_info/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -648,7 +575,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -682,7 +609,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -718,7 +645,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -743,39 +670,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataGoogleAppReviewsTaskPostResponseInfo | null>(null as any);
     }
-    googleAppReviewsTasksReady(): Promise<AppDataGoogleAppReviewsTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/google/app_reviews/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processGoogleAppReviewsTasksReady(_response);
-        });
-    }
-
-    protected processGoogleAppReviewsTasksReady(response: Response): Promise<AppDataGoogleAppReviewsTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataGoogleAppReviewsTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataGoogleAppReviewsTasksReadyResponseInfo | null>(null as any);
-    }
     googleAppReviewsTaskGetAdvanced(id: string): Promise<AppDataGoogleAppReviewsTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/google/app_reviews/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -784,7 +678,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -818,7 +712,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -851,7 +745,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -887,7 +781,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -919,7 +813,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -952,7 +846,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -985,7 +879,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1021,7 +915,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1046,39 +940,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataAppleAppSearchesTaskPostResponseInfo | null>(null as any);
     }
-    appleAppSearchesTasksReady(): Promise<AppDataAppleAppSearchesTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/apple/app_searches/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processAppleAppSearchesTasksReady(_response);
-        });
-    }
-
-    protected processAppleAppSearchesTasksReady(response: Response): Promise<AppDataAppleAppSearchesTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataAppleAppSearchesTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataAppleAppSearchesTasksReadyResponseInfo | null>(null as any);
-    }
     appleAppSearchesTaskGetAdvanced(id: string): Promise<AppDataAppleAppSearchesTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/apple/app_searches/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1087,7 +948,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1123,7 +984,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1148,39 +1009,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataAppleAppInfoTaskPostResponseInfo | null>(null as any);
     }
-    appleAppInfoTasksReady(): Promise<AppDataAppleAppInfoTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/apple/app_info/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processAppleAppInfoTasksReady(_response);
-        });
-    }
-
-    protected processAppleAppInfoTasksReady(response: Response): Promise<AppDataAppleAppInfoTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataAppleAppInfoTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataAppleAppInfoTasksReadyResponseInfo | null>(null as any);
-    }
     appleAppInfoTaskGetAdvanced(id: string): Promise<AppDataAppleAppInfoTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/apple/app_info/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1189,7 +1017,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1225,7 +1053,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1250,39 +1078,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataAppleAppListTaskPostResponseInfo | null>(null as any);
     }
-    appleAppListTasksReady(): Promise<AppDataAppleAppListTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/apple/app_list/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processAppleAppListTasksReady(_response);
-        });
-    }
-
-    protected processAppleAppListTasksReady(response: Response): Promise<AppDataAppleAppListTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataAppleAppListTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataAppleAppListTasksReadyResponseInfo | null>(null as any);
-    }
     appleAppListTaskGetAdvanced(id: string): Promise<AppDataAppleAppListTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/apple/app_list/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1291,7 +1086,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1327,7 +1122,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -1352,39 +1147,6 @@ export class AppDataApi {
         }
         return Promise.resolve<AppDataAppleAppReviewsTaskPostResponseInfo | null>(null as any);
     }
-    appleAppReviewsTasksReady(): Promise<AppDataAppleAppReviewsTasksReadyResponseInfo | null> {
-        let url_ = this.baseUrl + "/v3/app_data/apple/app_reviews/tasks_ready";
-        url_ = url_.replace(/[?&]$/, "");
-        let options_: RequestInit = {
-            method: "GET",
-            headers: {
-                "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
-            }
-        };
-
-        return this.http.fetch(url_, options_).then((_response: Response) => {
-            return this.processAppleAppReviewsTasksReady(_response);
-        });
-    }
-
-    protected processAppleAppReviewsTasksReady(response: Response): Promise<AppDataAppleAppReviewsTasksReadyResponseInfo | null> {
-        const status = response.status;
-        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
-        if (status === 200) {
-            return response.text().then((_responseText) => {
-                let result200: any = null;
-                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-                result200 = resultData200 ? AppDataAppleAppReviewsTasksReadyResponseInfo.fromJS(resultData200) : <any>null;
-                return result200;
-            });
-        } else if (status !== 200 && status !== 204) {
-            return response.text().then((_responseText) => {
-                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            });
-        }
-        return Promise.resolve<AppDataAppleAppReviewsTasksReadyResponseInfo | null>(null as any);
-    }
     appleAppReviewsTaskGetAdvanced(id: string): Promise<AppDataAppleAppReviewsTaskGetAdvancedResponseInfo | null> {
         let url_ = this.baseUrl + "/v3/app_data/apple/app_reviews/task_get/advanced/{id}";
         url_ = url_.replace("{id}", encodeURIComponent("" + id));
@@ -1393,7 +1155,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1426,7 +1188,7 @@ export class AppDataApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -1462,7 +1224,7 @@ export class AppDataApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {

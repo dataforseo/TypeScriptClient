@@ -339,7 +339,7 @@ export class DataforseoLabsKnowledgeGraphCarouselItemElementItem  extends BaseDa
  
 export interface IDataforseoLabsKnowledgeGraphDescriptionItemElementItem  extends IBaseDataforseoLabsKnowledgeGraphElementItem    {
         
-        /** *description content* */
+        /** *text or description of the element in SERP* */
         text?: string | undefined
         
         /** *sitelinks*             the links shown below some of Google's search results             if there are none, equals `null` */
@@ -352,7 +352,7 @@ export interface IDataforseoLabsKnowledgeGraphDescriptionItemElementItem  extend
 export class DataforseoLabsKnowledgeGraphDescriptionItemElementItem  extends BaseDataforseoLabsKnowledgeGraphElementItem   implements IDataforseoLabsKnowledgeGraphDescriptionItemElementItem {
 
     
-    /** *description content* */
+    /** *text or description of the element in SERP* */
 
     text?: string | undefined;
 
@@ -525,7 +525,7 @@ export interface IDataforseoLabsKnowledgeGraphPartItemElementItem  extends IBase
         /** *google defined data attribute ID*             example:             `action:listen_artist` */
         data_attrid?: string | undefined
         
-        /** *description content* */
+        /** *text or description of the element in SERP* */
         text?: string | undefined
         
         /** *sitelinks*             the links shown below some of Google's search results             if there are none, equals `null` */
@@ -548,7 +548,7 @@ export class DataforseoLabsKnowledgeGraphPartItemElementItem  extends BaseDatafo
     data_attrid?: string | undefined;
 
     
-    /** *description content* */
+    /** *text or description of the element in SERP* */
 
     text?: string | undefined;
 
@@ -625,8 +625,8 @@ export interface IDataforseoLabsKnowledgeGraphExpandedItemElementItem  extends I
         /** *google defined data attribute ID*             example:             `action:listen_artist` */
         data_attrid?: string | undefined
         
-        /** *link of the element* */
-        expanded_element?: any | undefined
+        /** expanded element */
+        expanded_element?: string | undefined
 
     [key: string]: any;
 
@@ -645,9 +645,9 @@ export class DataforseoLabsKnowledgeGraphExpandedItemElementItem  extends BaseDa
     data_attrid?: string | undefined;
 
     
-    /** *link of the element* */
+    /** expanded element */
 
-    expanded_element?: any | undefined;
+    expanded_element?: string | undefined;
 
     [key: string]: any;
 
@@ -702,7 +702,7 @@ export interface IDataforseoLabsKnowledgeGraphRowItemElementItem  extends IBaseD
         /** *google defined data attribute ID*             example:             `action:listen_artist` */
         data_attrid?: string | undefined
         
-        /** *description content* */
+        /** *text or description of the element in SERP* */
         text?: string | undefined
         
         /** *sitelinks*             the links shown below some of Google's search results             if there are none, equals `null` */
@@ -725,7 +725,7 @@ export class DataforseoLabsKnowledgeGraphRowItemElementItem  extends BaseDatafor
     data_attrid?: string | undefined;
 
     
-    /** *description content* */
+    /** *text or description of the element in SERP* */
 
     text?: string | undefined;
 

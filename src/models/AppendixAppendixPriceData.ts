@@ -5,6 +5,8 @@ export interface IAppendixAppendixPriceData   {
         
         errors?: AppendixTaskKeywordsDataPriceDataInfo | undefined
         
+        goto_url_converter?: AppendixTaskKeywordsDataPriceDataInfo | undefined
+        
         user_data?: AppendixTaskKeywordsDataPriceDataInfo | undefined
 
     [key: string]: any;
@@ -14,6 +16,8 @@ export interface IAppendixAppendixPriceData   {
 export class AppendixAppendixPriceData  implements IAppendixAppendixPriceData {
 
     errors?: AppendixTaskKeywordsDataPriceDataInfo | undefined;
+
+    goto_url_converter?: AppendixTaskKeywordsDataPriceDataInfo | undefined;
 
     user_data?: AppendixTaskKeywordsDataPriceDataInfo | undefined;
 
@@ -38,6 +42,7 @@ export class AppendixAppendixPriceData  implements IAppendixAppendixPriceData {
                     this[property] = data[property];
             }
             this.errors = data["errors"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["errors"]) : <any>undefined;
+            this.goto_url_converter = data["goto_url_converter"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["goto_url_converter"]) : <any>undefined;
             this.user_data = data["user_data"] ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(data["user_data"]) : <any>undefined;
         }
     }
@@ -57,6 +62,7 @@ export class AppendixAppendixPriceData  implements IAppendixAppendixPriceData {
         
         
         data["errors"] = this.errors ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.errors)?.toJSON() : <any>undefined;
+        data["goto_url_converter"] = this.goto_url_converter ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.goto_url_converter)?.toJSON() : <any>undefined;
         data["user_data"] = this.user_data ? AppendixTaskKeywordsDataPriceDataInfo.fromJS(this.user_data)?.toJSON() : <any>undefined;
         return data;
     }

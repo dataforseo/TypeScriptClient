@@ -72,7 +72,7 @@ export interface IRelatedResult   {
         /** @deprecated *contains information from the 'About this result' panel* **Note:** this object is deprecated and always returns `null` */
         about_this_result?: AboutThisResultElement | undefined
         
-        /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+        /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
         timestamp?: string | undefined
 
     [key: string]: any;
@@ -191,7 +191,7 @@ export class RelatedResult  implements IRelatedResult {
     about_this_result?: AboutThisResultElement | undefined;
 
     
-    /** *date and time when the result was published* in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00” example: `2019-11-15 12:57:46 +00:00` */
+    /** *date and time when the result was published* in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00' example: `2019-11-15 12:57:46 +00:00` */
 
     timestamp?: string | undefined;
 

@@ -1,4 +1,4 @@
-import { BaseAiOptimizationLlmResponseElementItem, IBaseAiOptimizationLlmResponseElementItem } from "./BaseAiOptimizationLlmResponseElementItem";
+import { MessageAiOptimizationLlmResponseElementItem, IMessageAiOptimizationLlmResponseElementItem } from "./BaseAiOptimizationLlmResponseElementItem";
 
 
 export interface IAiOptimizationGeminiLlmResponsesLiveResultInfo   {
@@ -25,7 +25,7 @@ export interface IAiOptimizationGeminiLlmResponsesLiveResultInfo   {
         datetime?: string | undefined
         
         /** *array of response items* contains structured AI response data */
-        items?: BaseAiOptimizationLlmResponseElementItem[] | undefined
+        items?: MessageAiOptimizationLlmResponseElementItem[] | undefined
         
         /** *array of fan-out queries* contains related search queries derived from the main query to provide a more comprehensive response */
         fan_out_queries?: string[] | undefined
@@ -74,7 +74,7 @@ export class AiOptimizationGeminiLlmResponsesLiveResultInfo  implements IAiOptim
     
     /** *array of response items* contains structured AI response data */
 
-    items?: BaseAiOptimizationLlmResponseElementItem[] | undefined;
+    items?: MessageAiOptimizationLlmResponseElementItem[] | undefined;
 
     
     /** *array of fan-out queries* contains related search queries derived from the main query to provide a more comprehensive response */
@@ -111,7 +111,7 @@ export class AiOptimizationGeminiLlmResponsesLiveResultInfo  implements IAiOptim
             if (Array.isArray(data["items"])) {
                 this.items = [];
                 for (let item of data["items"]) {
-                    this.items.push(BaseAiOptimizationLlmResponseElementItem.fromJS(item));
+                    this.items.push(MessageAiOptimizationLlmResponseElementItem.fromJS(item));
                 }
             }
             this.fan_out_queries = data["fan_out_queries"];

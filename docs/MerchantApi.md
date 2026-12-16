@@ -71,8 +71,8 @@ All URIs are relative to *https://api.dataforseo.com*
  });
 
  let task = new MerchantIdListRequestInfo();
- task.datetime_from = "2026-11-19 16:24:56 +00:00";
- task.datetime_to = "2026-11-21 16:24:56 +00:00";
+ task.datetime_from = "2026-12-13 08:49:02 +00:00";
+ task.datetime_to = "2026-12-15 08:49:02 +00:00";
  task.limit = 10;
  task.offset = 0;
  task.sort = "desc";

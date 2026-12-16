@@ -2,6 +2,7 @@ import { RatingInfo, IRatingInfo } from "./RatingInfo";
 import { ImageUrlInfo, IImageUrlInfo } from "./ImageUrlInfo";
 import { BusinessDataUserProfileInfo, IBusinessDataUserProfileInfo } from "./BusinessDataUserProfileInfo";
 import { ReviewResponseItemInfo, IReviewResponseItemInfo } from "./ReviewResponseItemInfo";
+import { ReviewHighlights, IReviewHighlights } from "./ReviewHighlights";
 
 
 export interface ITripadvisorReviewSearch   {
@@ -55,7 +56,7 @@ export interface ITripadvisorReviewSearch   {
         responses?: ReviewResponseItemInfo[] | undefined
         
         /** *review highlights* contains highlighted review criteria and assessments */
-        review_highlights?: any | undefined
+        review_highlights?: ReviewHighlights[] | undefined
 
     [key: string]: any;
 
@@ -146,7 +147,7 @@ export class TripadvisorReviewSearch  implements ITripadvisorReviewSearch {
     
     /** *review highlights* contains highlighted review criteria and assessments */
 
-    review_highlights?: any | undefined;
+    review_highlights?: ReviewHighlights[] | undefined;
 
     [key: string]: any;
 
@@ -194,7 +195,12 @@ export class TripadvisorReviewSearch  implements ITripadvisorReviewSearch {
                     this.responses.push(ReviewResponseItemInfo.fromJS(item));
                 }
             }
-            this.review_highlights = data["review_highlights"];
+            if (Array.isArray(data["review_highlights"])) {
+                this.review_highlights = [];
+                for (let item of data["review_highlights"]) {
+                    this.review_highlights.push(ReviewHighlights.fromJS(item));
+                }
+            }
         }
     }
 
@@ -244,7 +250,15 @@ export class TripadvisorReviewSearch  implements ITripadvisorReviewSearch {
                 }
             }
         }
-        data["review_highlights"] = this.review_highlights;
+        data["review_highlights"] = null;
+        if (Array.isArray(this.review_highlights)) {
+            data["review_highlights"] = [];
+            for (let item of this.review_highlights) {
+                if (item && typeof item.toJSON === "function") {
+                    data["review_highlights"].push(item?.toJSON());
+                }
+            }
+        }
         return data;
     }
 }

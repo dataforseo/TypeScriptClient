@@ -3,6 +3,8 @@ import { AppendixErrorsResponseInfo } from "./../models/AppendixErrorsResponseIn
 import { AppendixWebhookResendRequestInfo } from "./../models/AppendixWebhookResendRequestInfo";
 import { AppendixWebhookResendResponseInfo } from "./../models/AppendixWebhookResendResponseInfo";
 import { AppendixStatusResponseInfo } from "./../models/AppendixStatusResponseInfo";
+import { AppendixGotoUrlConverterRequestInfo } from "./../models/AppendixGotoUrlConverterRequestInfo";
+import { AppendixGotoUrlConverterResponseInfo } from "./../models/AppendixGotoUrlConverterResponseInfo";
 import { ApiException, throwException } from "./../models/ApiException"
 
 export class AppendixApi {
@@ -22,7 +24,7 @@ export class AppendixApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -55,7 +57,7 @@ export class AppendixApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -91,7 +93,7 @@ export class AppendixApi {
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
         return this.http.fetch(url_, options_).then((_response: Response) => {
@@ -123,7 +125,7 @@ export class AppendixApi {
             method: "GET",
             headers: {
                 "Accept": "application/json",
-                "User-Agent": "typescript-client/2.1.14",
+                "User-Agent": "typescript-client/2.1.15",
             }
         };
 
@@ -148,5 +150,40 @@ export class AppendixApi {
             });
         }
         return Promise.resolve<AppendixStatusResponseInfo | null>(null as any);
+    }
+    gotoUrlConverter(body: AppendixGotoUrlConverterRequestInfo[]): Promise<AppendixGotoUrlConverterResponseInfo | null> {
+        let url_ = this.baseUrl + "/v3/appendix/goto_url_converter";
+        url_ = url_.replace(/[?&]$/, "");
+        const content_ = JSON.stringify(body);
+        let options_: RequestInit = {
+            body: content_,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "typescript-client/2.1.15",
+            }
+        };
+        return this.http.fetch(url_, options_).then((_response: Response) => {
+            return this.processGotoUrlConverter(_response);
+        });
+    }
+
+    protected processGotoUrlConverter(response: Response): Promise<AppendixGotoUrlConverterResponseInfo | null> {
+        const status = response.status;
+        let _headers: any = {}; if (response.headers && response.headers.forEach) { response.headers.forEach((v: any, k: any) => _headers[k] = v); };
+        if (status === 200) {
+            return response.text().then((_responseText) => {
+                let result200: any = null;
+                let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+                result200 = resultData200 ? AppendixGotoUrlConverterResponseInfo.fromJS(resultData200) : <any>null;
+                return result200;
+            });
+        } else if (status !== 200 && status !== 204) {
+            return response.text().then((_responseText) => {
+                return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            });
+        }
+        return Promise.resolve<AppendixGotoUrlConverterResponseInfo | null>(null as any);
     }
 }

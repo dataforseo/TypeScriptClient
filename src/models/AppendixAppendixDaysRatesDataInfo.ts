@@ -3,6 +3,8 @@ export interface IAppendixAppendixDaysRatesDataInfo   {
         user_data?: number | undefined
         
         errors?: number | undefined
+        
+        goto_url_converter?: number | undefined
 
     [key: string]: any;
 
@@ -13,6 +15,8 @@ export class AppendixAppendixDaysRatesDataInfo  implements IAppendixAppendixDays
     user_data?: number | undefined;
 
     errors?: number | undefined;
+
+    goto_url_converter?: number | undefined;
 
     [key: string]: any;
 
@@ -36,6 +40,7 @@ export class AppendixAppendixDaysRatesDataInfo  implements IAppendixAppendixDays
             }
             this.user_data = data["user_data"];
             this.errors = data["errors"];
+            this.goto_url_converter = data["goto_url_converter"];
         }
     }
 
@@ -55,6 +60,7 @@ export class AppendixAppendixDaysRatesDataInfo  implements IAppendixAppendixDays
         
         data["user_data"] = this.user_data;
         data["errors"] = this.errors;
+        data["goto_url_converter"] = this.goto_url_converter;
         return data;
     }
 }

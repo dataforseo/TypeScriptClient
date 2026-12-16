@@ -6,7 +6,7 @@ export interface IBacklinksBacklinksLiveRequestInfo   {
         /** *results grouping type* optional field possible grouping types: `as_is` - returns all backlinks `one_per_domain` - returns one backlink per domain `one_per_anchor` - returns one backlink per anchor default value: `as_is` */
         mode?: string | undefined
         
-        /** *detailed results grouping type* optional field use this object to get a specific number of backlinks per `field` if you use `custom_mode`, then `mode` will be ignored example: `'custom_mode': {'field': 'domain', 'value': 100}` */
+        /** *detailed results grouping type* optional field use this object to get a specific number of backlinks per `field` if you use `custom_mode`, then `mode` will be ignored example: `'custom_mode': {'field': 'domain_from', 'value': 100}` */
         custom_mode?: { [key: string]: any; } | undefined
         
         /** *array of results filtering parameters* optional field **you can add several filters at once (8 filters maximum)** you should set a logical operator `and`, `or` between the conditions the following operators are supported: `=`, `<>`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `regex`, `not_regex`, `match`, `not_match` you can use the `%` operator with `like` and `not_like` to match any string of zero or more characters example: `['rank','>','80']` `[['page_from_rank','>','55'],'and',['dofollow','=',true]]` `[['first_seen','>','2017-10-23 11:31:45 +00:00'],'and',[['anchor','like','%seo%'],'or',['text_pre','like','%seo%']]]` The full list of possible filters is available [here.](/v3/backlinks/filters/?bash) */
@@ -56,7 +56,7 @@ export class BacklinksBacklinksLiveRequestInfo  implements IBacklinksBacklinksLi
     mode?: string | undefined;
 
     
-    /** *detailed results grouping type* optional field use this object to get a specific number of backlinks per `field` if you use `custom_mode`, then `mode` will be ignored example: `'custom_mode': {'field': 'domain', 'value': 100}` */
+    /** *detailed results grouping type* optional field use this object to get a specific number of backlinks per `field` if you use `custom_mode`, then `mode` will be ignored example: `'custom_mode': {'field': 'domain_from', 'value': 100}` */
 
     custom_mode?: { [key: string]: any; } | undefined;
 

@@ -3,19 +3,19 @@ import { AggregatedMetricsInfoTotalInfo, IAggregatedMetricsInfoTotalInfo } from 
 
 export interface IAiOptimizationLlmMentionsTopMentionedBrandsLiteLiveItem   {
         
-        /** *brand name* brand identifier of aggregated metrics */
+        /** brand namebrand identifier of aggregated metrics */
         brand?: string | undefined
         
-        /** *location identifier* location of aggregated metrics */
+        /** location identifierlocation of aggregated metrics */
         location?: number | undefined
         
-        /** *language identifier* language of aggregated metrics */
+        /** language identifierlanguage of aggregated metrics */
         language?: string | undefined
         
-        /** *LLM platform identifiers* LLM platform of aggregated metrics */
+        /** LLM platform identifiersLLM platform of aggregated metrics */
         platform?: string | undefined
         
-        /** *LLM metrics* metrics aggregated by specific parameters and respective identifiers */
+        /** LLM metricsmetrics aggregated by specific parameters and respective identifiers */
         metrics?: AggregatedMetricsInfoTotalInfo | undefined
 
     [key: string]: any;
@@ -25,27 +25,27 @@ export interface IAiOptimizationLlmMentionsTopMentionedBrandsLiteLiveItem   {
 export class AiOptimizationLlmMentionsTopMentionedBrandsLiteLiveItem  implements IAiOptimizationLlmMentionsTopMentionedBrandsLiteLiveItem {
 
     
-    /** *brand name* brand identifier of aggregated metrics */
+    /** brand namebrand identifier of aggregated metrics */
 
     brand?: string | undefined;
 
     
-    /** *location identifier* location of aggregated metrics */
+    /** location identifierlocation of aggregated metrics */
 
     location?: number | undefined;
 
     
-    /** *language identifier* language of aggregated metrics */
+    /** language identifierlanguage of aggregated metrics */
 
     language?: string | undefined;
 
     
-    /** *LLM platform identifiers* LLM platform of aggregated metrics */
+    /** LLM platform identifiersLLM platform of aggregated metrics */
 
     platform?: string | undefined;
 
     
-    /** *LLM metrics* metrics aggregated by specific parameters and respective identifiers */
+    /** LLM metricsmetrics aggregated by specific parameters and respective identifiers */
 
     metrics?: AggregatedMetricsInfoTotalInfo | undefined;
 

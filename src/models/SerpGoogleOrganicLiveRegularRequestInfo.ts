@@ -15,7 +15,7 @@ export interface ISerpGoogleOrganicLiveRegularRequestInfo   {
         /** *resolve goto redirect URLs* optional field set to `true` to resolve goto redirect URLs in SERPs default value: `false` **Note:** this parameter adds up to 40 seconds to the turnaround time, with a maximum turnaround time of 260 seconds */
         resolve_goto_urls?: boolean | undefined
         
-        /** *resolve poisoned SERP results* optional field set to `true` to detect and resolve poisoned SERPs; default value: `false`; **Note:** if set to `true`, the cost of the task is increased by the price of one SERP page; the cost can be calculated on the [Pricing](https://dataforseo.com/pricing/serp/google-organic-serp-api) page; **Note#2:** this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields */
+        /** *resolve poisoned SERP results* optional field set to `true` to detect and resolve poisoned SERPs; restored organic results are marked with the `from_web` value in the `checks` array; default value: `false`; **Note:** if set to `true`, the cost of the task is increased by the price of one SERP page; the cost can be calculated on the [Pricing](https://dataforseo.com/pricing/serp/google-organic-serp-api) page; **Note#2:** this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields; **Note#3:** starting December 21, 2026, this parameter will be set to `true` by default */
         resolve_poisoned_results?: boolean | undefined
         
         /** *device type* optional field return results for a specific device type can take the values:`desktop`, `mobile` default value: `desktop` */
@@ -86,7 +86,7 @@ export class SerpGoogleOrganicLiveRegularRequestInfo  implements ISerpGoogleOrga
     resolve_goto_urls?: boolean | undefined;
 
     
-    /** *resolve poisoned SERP results* optional field set to `true` to detect and resolve poisoned SERPs; default value: `false`; **Note:** if set to `true`, the cost of the task is increased by the price of one SERP page; the cost can be calculated on the [Pricing](https://dataforseo.com/pricing/serp/google-organic-serp-api) page; **Note#2:** this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields */
+    /** *resolve poisoned SERP results* optional field set to `true` to detect and resolve poisoned SERPs; restored organic results are marked with the `from_web` value in the `checks` array; default value: `false`; **Note:** if set to `true`, the cost of the task is increased by the price of one SERP page; the cost can be calculated on the [Pricing](https://dataforseo.com/pricing/serp/google-organic-serp-api) page; **Note#2:** this parameter cannot be used together with `udm=web` or `udm=14` in the `url` or `search_param` fields; **Note#3:** starting December 21, 2026, this parameter will be set to `true` by default */
 
     resolve_poisoned_results?: boolean | undefined;
 

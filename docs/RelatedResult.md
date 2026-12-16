@@ -26,4 +26,4 @@
 **price** | **PriceInfo** | *price of booking a place for the specified dates of stay* |[optional]|
 **highlighted** | **string[]** | *words highlighted in bold within the results `description`* |[optional]|
 **about_this_result** | **AboutThisResultElement** | *contains information from the 'About this result' panel*. **Note:** this object is deprecated and always returns `null` |[optional]|
-**timestamp** | **string** | *date and time when the result was published*. in the UTC format: “yyyy-mm-dd hh-mm-ss +00:00”. example:. `2019-11-15 12:57:46 +00:00` |[optional]|
+**timestamp** | **string** | *date and time when the result was published*. in the UTC format: 'yyyy-mm-dd hh-mm-ss +00:00'. example:. `2019-11-15 12:57:46 +00:00` |[optional]|

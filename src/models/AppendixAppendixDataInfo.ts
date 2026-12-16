@@ -4,6 +4,8 @@ export interface IAppendixAppendixDataInfo   {
         
         errors?: number | undefined
         
+        goto_url_converter?: number | undefined
+        
         status?: number | undefined
         
         test?: number | undefined
@@ -17,6 +19,8 @@ export class AppendixAppendixDataInfo  implements IAppendixAppendixDataInfo {
     user_data?: number | undefined;
 
     errors?: number | undefined;
+
+    goto_url_converter?: number | undefined;
 
     status?: number | undefined;
 
@@ -44,6 +48,7 @@ export class AppendixAppendixDataInfo  implements IAppendixAppendixDataInfo {
             }
             this.user_data = data["user_data"];
             this.errors = data["errors"];
+            this.goto_url_converter = data["goto_url_converter"];
             this.status = data["status"];
             this.test = data["test"];
         }
@@ -65,6 +70,7 @@ export class AppendixAppendixDataInfo  implements IAppendixAppendixDataInfo {
         
         data["user_data"] = this.user_data;
         data["errors"] = this.errors;
+        data["goto_url_converter"] = this.goto_url_converter;
         data["status"] = this.status;
         data["test"] = this.test;
         return data;
