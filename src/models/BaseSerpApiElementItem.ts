@@ -45,7 +45,6 @@ import { KnowledgeGraphExpandedElement, IKnowledgeGraphExpandedElement } from ".
 import { KnowledgeGraphShoppingElement, IKnowledgeGraphShoppingElement } from "./KnowledgeGraphShoppingElement";
 import { BaseSerpApiAiOverviewElementItem, IBaseSerpApiAiOverviewElementItem } from "./BaseSerpApiAiOverviewElementItem";
 import { AiModeAiOverviewReferenceInfo, IAiModeAiOverviewReferenceInfo } from "./AiModeAiOverviewReferenceInfo";
-import { OrganicSerpElementItem, IOrganicSerpElementItem } from "./BaseSerpApiElementItem";
 import { MentionCarouselElement, IMentionCarouselElement } from "./MentionCarouselElement";
 import { PodcastsElement, IPodcastsElement } from "./PodcastsElement";
 import { AmazonLabelElement, IAmazonLabelElement } from "./AmazonLabelElement";
